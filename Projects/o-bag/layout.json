@@ -1,0 +1,134 @@
+{
+  "version": 2,
+  "bands": [
+    {
+      "type": "split",
+      "left": [
+        {
+          "kind": "picture",
+          "col": 1,
+          "row": 1,
+          "w": 6,
+          "h": 49,
+          "ratio": 1.3333333333333333,
+          "photo": "o-bag10.jpg"
+        }
+      ],
+      "right": [
+        {
+          "kind": "text",
+          "size": "m",
+          "col": 1,
+          "row": 1,
+          "w": 6,
+          "h": 49,
+          "title": "",
+          "text": "",
+          "entry": "main",
+          "own": 49
+        }
+      ]
+    },
+    {
+      "type": "split",
+      "left": [
+        {
+          "kind": "picture",
+          "col": 1,
+          "row": 1,
+          "w": 3,
+          "h": 25,
+          "ratio": 1.3333333333333333,
+          "photo": "o-bag11.jpg"
+        },
+        {
+          "kind": "picture",
+          "col": 4,
+          "row": 1,
+          "w": 3,
+          "h": 25,
+          "ratio": 1.3333333333333333,
+          "photo": "o-bag1.jpg"
+        }
+      ],
+      "right": [
+        {
+          "kind": "picture",
+          "col": 1,
+          "row": 1,
+          "w": 3,
+          "h": 25,
+          "ratio": 1.3333333333333333,
+          "photo": "o-bag2.jpg"
+        },
+        {
+          "kind": "picture",
+          "col": 4,
+          "row": 1,
+          "w": 3,
+          "h": 25,
+          "ratio": 1.3333333333333333,
+          "photo": "o-bag4.jpg"
+        }
+      ]
+    },
+    {
+      "type": "split",
+      "left": [
+        {
+          "kind": "picture",
+          "col": 1,
+          "row": 1,
+          "w": 3,
+          "h": 25,
+          "ratio": 1.3333333333333333,
+          "photo": "o-bag5.jpg"
+        },
+        {
+          "kind": "picture",
+          "col": 4,
+          "row": 1,
+          "w": 3,
+          "h": 25,
+          "ratio": 1.3333333333333333,
+          "photo": "o-bag6.jpg"
+        }
+      ],
+      "right": [
+        {
+          "kind": "picture",
+          "col": 1,
+          "row": 1,
+          "w": 3,
+          "h": 25,
+          "ratio": 1.3333333333333333,
+          "photo": "o-bag7.jpg"
+        },
+        {
+          "kind": "picture",
+          "col": 4,
+          "row": 1,
+          "w": 3,
+          "h": 33,
+          "ratio": 1,
+          "photo": "o-bag8.jpg"
+        }
+      ]
+    },
+    {
+      "type": "split",
+      "left": [
+        {
+          "kind": "picture",
+          "col": 1,
+          "row": 1,
+          "w": 6,
+          "h": 49,
+          "ratio": 1.3333333333333333,
+          "photo": "o-bag9.jpg"
+        }
+      ],
+      "right": []
+    }
+  ]
+}

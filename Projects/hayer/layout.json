@@ -1,0 +1,132 @@
+{
+    "version":  1,
+    "bands":  [
+                  {
+                      "type":  "split",
+                      "left":  [
+                                   {
+                                       "kind":  "story",
+                                       "size":  "m",
+                                       "col":  1,
+                                       "row":  1,
+                                       "w":  6,
+                                       "h":  33
+                                   }
+                               ],
+                      "right":  [
+                                    {
+                                        "kind":  "picture",
+                                        "col":  1,
+                                        "row":  1,
+                                        "w":  6,
+                                        "h":  85,
+                                        "ratio":  0.7497,
+                                        "photo":  "hayer10.jpg"
+                                    }
+                                ]
+                  },
+                  {
+                      "type":  "split",
+                      "left":  [
+                                   {
+                                       "kind":  "picture",
+                                       "col":  1,
+                                       "row":  1,
+                                       "w":  3,
+                                       "h":  33,
+                                       "ratio":  1,
+                                       "photo":  "hayer1.jpg"
+                                   },
+                                   {
+                                       "kind":  "picture",
+                                       "col":  4,
+                                       "row":  1,
+                                       "w":  3,
+                                       "h":  33,
+                                       "ratio":  1,
+                                       "photo":  "hayer9.jpg"
+                                   }
+                               ],
+                      "right":  [
+                                    {
+                                        "kind":  "picture",
+                                        "col":  1,
+                                        "row":  1,
+                                        "w":  3,
+                                        "h":  20,
+                                        "ratio":  1.7778,
+                                        "photo":  "hayer8.jpg"
+                                    },
+                                    {
+                                        "kind":  "picture",
+                                        "col":  4,
+                                        "row":  1,
+                                        "w":  3,
+                                        "h":  25,
+                                        "ratio":  1.3333,
+                                        "photo":  "hayer11.jpg"
+                                    }
+                                ]
+                  },
+                  {
+                      "type":  "split",
+                      "left":  [
+                                   {
+                                       "kind":  "picture",
+                                       "col":  1,
+                                       "row":  1,
+                                       "w":  3,
+                                       "h":  55,
+                                       "ratio":  0.5625,
+                                       "photo":  "hayer12.jpg"
+                                   },
+                                   {
+                                       "kind":  "picture",
+                                       "col":  4,
+                                       "row":  1,
+                                       "w":  3,
+                                       "h":  55,
+                                       "ratio":  0.5625,
+                                       "photo":  "hayer13.jpg"
+                                   }
+                               ],
+                      "right":  [
+                                    {
+                                        "kind":  "picture",
+                                        "col":  1,
+                                        "row":  1,
+                                        "w":  3,
+                                        "h":  20,
+                                        "ratio":  1.7778,
+                                        "photo":  "hayer14.jpg"
+                                    },
+                                    {
+                                        "kind":  "picture",
+                                        "col":  4,
+                                        "row":  1,
+                                        "w":  3,
+                                        "h":  25,
+                                        "ratio":  1.3333,
+                                        "photo":  "hayer15.jpg"
+                                    }
+                                ]
+                  },
+                  {
+                      "type":  "split",
+                      "left":  [
+                                   {
+                                       "kind":  "picture",
+                                       "col":  1,
+                                       "row":  1,
+                                       "w":  6,
+                                       "h":  38,
+                                       "ratio":  1.7778,
+                                       "photo":  "hayer16.jpg"
+                                   }
+                               ],
+                      "right":  [
+
+                                ]
+                  }
+              ]
+}

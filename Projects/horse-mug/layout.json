@@ -1,0 +1,76 @@
+{
+  "version": 2,
+  "bands": [
+    {
+      "type": "split",
+      "left": [
+        {
+          "kind": "picture",
+          "col": 1,
+          "row": 1,
+          "w": 6,
+          "h": 49,
+          "ratio": 1.3333333333333333,
+          "photo": "horse-mug8.jpg"
+        }
+      ],
+      "right": [
+        {
+          "kind": "text",
+          "size": "m",
+          "col": 1,
+          "row": 1,
+          "w": 6,
+          "h": 49,
+          "title": "",
+          "text": "We started with a prototype: a round mug with a horse as the handle, with a horseshoe of clay as a fitting bottom. In the 3D model I changed the tube into a globe to make the hideous but fun theme even stronger. The model was 3D printed and used to make a three-part mould.\n\nCasting took a lot of testing: I wrote down how long the slip stayed in the mould and how long it dried to get the right thickness. In the end we cast around eight mugs. A failed one did not survive the one-metre drop test. I love the joy the result shares; it made me enthusiastic to work with ceramics again.",
+          "entry": "main",
+          "own": 49
+        }
+      ]
+    },
+    {
+      "type": "split",
+      "left": [
+        {
+          "kind": "picture",
+          "col": 1,
+          "row": 1,
+          "w": 3,
+          "h": 25,
+          "ratio": 1.3333333333333333,
+          "photo": "horse-mug1.jpg"
+        },
+        {
+          "kind": "picture",
+          "col": 4,
+          "row": 1,
+          "w": 3,
+          "h": 20,
+          "ratio": 1.7777777777777777,
+          "photo": "horse-mug2.jpg"
+        }
+      ],
+      "right": [
+        {
+          "kind": "picture",
+          "col": 1,
+          "row": 1,
+          "w": 3,
+          "h": 42,
+          "ratio": 0.75,
+          "photo": "horse-mug3.jpg"
+        },
+        {
+          "kind": "picture",
+          "col": 4,
+          "row": 1,
+          "w": 3,
+          "h": 33,
+          "ratio": 1,
+          "photo": "horse-mug4.jpg"
+        }
+      ]
+    }
+  ]
+}

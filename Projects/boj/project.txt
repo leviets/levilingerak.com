@@ -22,15 +22,13 @@ Categories: Wood
 Date: 17-06-2026
 # DD-MM-YYYY. Shown right under the picture. Newest projects come first.
 
-Short description: A flat-pack standing lamp of laser-cut wood veneer, lock-stitched together and lit by an LED filament.
+Short description: A flat-pack hanging lamp of laser-cut Sapeli veneer, lock-stitched together and lit by an LED filament hidden in its stitches.
 # One sentence, shown at the top of the project page.
 
-Story title:
+Story title: The Assignment
 # Optional: a title above the story on the project page.
 
-Detailed description: BÖJ (Swedish for bend or curve) is a lamp in the spirit of IKEA: affordable, compact and flat-pack, to put together yourself. Strips of wood veneer are laser-cut and lock-stitched; the folded sheet supports itself and is held in shape with clips, and an LED filament runs along the stitching as the light.
-
-The gaps are adjustable and the lengths can differ, and the same system can become a wall ornament, a ceiling chandelier or other custom shapes.
+Detailed description: We had to make a product for an existing brand after a thorough material experimentation process. These experiments led me to lock-stitch Sapeli veneer. My chosen brand was IKEA, and the "product" I made ended up becoming a light sculpture. I chose IKEA because the lamp could be flat-packed into half a shoe box. It was also affordable to produce and easy to put together yourself.
 # The story of the project: idea, process, what you learned.
 
 Materials: Wood veneer, thread, clips, LED filament
@@ -46,7 +44,7 @@ Techniques: Laser cutting, lock stitching, folding
 Dimensions:
 # e.g. 40 x 30 x 25 cm
 
-Location: School
+Location: Design Academy Eindhoven
 # Where it was made, e.g. Eindhoven / name of school or workshop
 
 Made for: Made By (year 2)
@@ -55,13 +53,13 @@ Made for: Made By (year 2)
 Collaborators:
 # People who helped, e.g. Model: Name, Styling: Name
 
-Supervised by:
+Supervised by: Chris Koens, Kim Haagen
 # Teacher, tutor or mentor who guided it
 
 Duration:
 # How long it took, e.g. 3 weeks or 40 hours
 
-Learnt:
+Learnt: Sewing Veneer
 # What you learnt from it
 
 Exhibited:
@@ -80,23 +78,27 @@ Link:
 # ---------------- HOME PAGE ----------------
 Size: 40%
 # Size of the picture on the home page, from 20% to 100%.
-# 100% = half the page width on a computer, 20% = a twentieth (very small).
+# 100% = half the page width on a computer, 20% = about a tenth (small).
 
 # ---------------- PICTURE TEXTS ----------------
 # A short text per picture: what it shows. Used as the picture's description
 # on the site (and, if turned on, shown under the picture).
-Picture boj7.jpg:
+Picture boj23.jpg:
+Picture boj26.jpg:
 Picture boj8.jpg:
+Picture boj14.jpg:
+Picture boj7.jpg:
 Picture boj1.jpg:
 Picture boj13.jpg:
-Picture boj14.jpg:
-Picture boj2.jpg:
 Picture boj3.jpg:
 Picture boj4.jpg:
 Picture boj5.jpg:
-Picture boj6.jpg:
 Picture boj9.jpg:
 Picture boj10.jpg:
 Picture boj11.jpg:
 Picture boj12.jpg:
 Picture boj22.jpg:
+Picture boj2.jpg:
+Picture boj24.jpg:
+Picture boj25.jpg:
+Picture boj6.jpg:

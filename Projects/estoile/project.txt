@@ -5,7 +5,7 @@
 #  - A long text may continue on the next lines (no colon needed).
 # ================================================================
 
-Project name: Estoile
+Project name: Knot
 # Leave empty to use the folder name.
 
 What it is:
@@ -35,6 +35,10 @@ If I sold it, I would ask 180 euros for its artistic value and the time it took 
 
 Materials: Pine
 # e.g. Walnut, beech, brass
+
+Wood part:
+# Per material: what that part is, e.g. "Plastic part: the 3D-printed handle".
+# Shown across from the name on that material's page (in its colour), and in the facts.
 
 Techniques: Woodworking
 # e.g. Hand-cut joinery, machine stitching, 3D printing
@@ -74,14 +78,14 @@ Link:
 # Optional web address, e.g. a shop page or article (start with https://)
 
 # ---------------- HOME PAGE ----------------
-Size: 40%
+Size: 32%
 # Size of the picture on the home page, from 20% to 100%.
-# 100% = half the page width on a computer, 20% = a twentieth (very small).
+# 100% = half the page width on a computer, 20% = about a tenth (small).
 
 # ---------------- PICTURE TEXTS ----------------
 # A short text per picture: what it shows. Used as the picture's description
 # on the site (and, if turned on, shown under the picture).
-Picture estoile4.jpg:
+Picture estoile6.jpg:
 Picture estoile3.jpg:
 Picture estoile5.jpg:
 Picture estoile1.jpg:

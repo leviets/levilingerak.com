@@ -77,13 +77,29 @@ Link:
 # Optional web address, e.g. a shop page or article (start with https://)
 
 # ---------------- HOME PAGE ----------------
-Size: 50%
+Size: 66%
 # Size of the picture on the home page, from 20% to 100%.
 # 100% = half the page width on a computer, 20% = a twentieth (very small).
 
 # ---------------- PICTURE TEXTS ----------------
 # A short text per picture: what it shows. Used as the picture's description
 # on the site (and, if turned on, shown under the picture).
+Picture oso4.jpg:
+Picture oso5.jpg:
+Picture oso6.jpg:
+Picture oso7.jpg:
+Picture oso8.jpg:
+Picture oso9.jpg:
+Picture oso10.jpg:
+Picture oso11.jpg:
+Picture oso12.jpg:
 Picture oso1.jpg:
 Picture oso2.jpg:
 Picture oso3.jpg:
+Picture oso13.jpg:
+Picture oso14.jpg:
+Picture oso15.jpg:
+Picture oso16.jpg:
+Picture oso17.jpg:
+Picture oso18.jpg:
+Picture oso19.jpg:

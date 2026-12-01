@@ -1,0 +1,120 @@
+{
+  "version": 2,
+  "bands": [
+    {
+      "type": "split",
+      "left": [
+        {
+          "kind": "picture",
+          "col": 1,
+          "row": 1,
+          "w": 6,
+          "h": 65,
+          "ratio": 1,
+          "photo": "me-and-my-muses1.jpg"
+        },
+        {
+          "kind": "picture",
+          "col": 1,
+          "row": 196,
+          "w": 2,
+          "h": 22,
+          "ratio": 1,
+          "photo": "me-and-my-muses12.jpg"
+        },
+        {
+          "kind": "picture",
+          "col": 3,
+          "row": 196,
+          "w": 2,
+          "h": 22,
+          "ratio": 1,
+          "photo": "me-and-my-muses13.jpg"
+        },
+        {
+          "kind": "picture",
+          "col": 5,
+          "row": 196,
+          "w": 2,
+          "h": 22,
+          "ratio": 1,
+          "photo": "me-and-my-muses8.jpg"
+        },
+        {
+          "kind": "picture",
+          "col": 1,
+          "row": 66,
+          "w": 6,
+          "h": 65,
+          "ratio": 1,
+          "photo": "me-and-my-muses3.jpg"
+        },
+        {
+          "kind": "picture",
+          "col": 1,
+          "row": 131,
+          "w": 6,
+          "h": 65,
+          "ratio": 1,
+          "photo": "me-and-my-muses5.jpg"
+        }
+      ],
+      "right": [
+        {
+          "kind": "picture",
+          "col": 1,
+          "row": 66,
+          "w": 6,
+          "h": 65,
+          "ratio": 1,
+          "photo": "me-and-my-muses4.jpg"
+        },
+        {
+          "kind": "picture",
+          "col": 1,
+          "row": 196,
+          "w": 2,
+          "h": 22,
+          "ratio": 1,
+          "photo": "me-and-my-muses9.jpg"
+        },
+        {
+          "kind": "picture",
+          "col": 3,
+          "row": 196,
+          "w": 2,
+          "h": 22,
+          "ratio": 1,
+          "photo": "me-and-my-muses10.jpg"
+        },
+        {
+          "kind": "picture",
+          "col": 5,
+          "row": 196,
+          "w": 2,
+          "h": 22,
+          "ratio": 1,
+          "photo": "me-and-my-muses11.jpg"
+        },
+        {
+          "kind": "picture",
+          "col": 1,
+          "row": 1,
+          "w": 6,
+          "h": 65,
+          "ratio": 1,
+          "photo": "me-and-my-muses2.jpg"
+        },
+        {
+          "kind": "picture",
+          "col": 1,
+          "row": 131,
+          "w": 6,
+          "h": 65,
+          "ratio": 1,
+          "photo": "me-and-my-muses6.jpg"
+        }
+      ]
+    }
+  ]
+}

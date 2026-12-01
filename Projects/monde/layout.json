@@ -1,0 +1,91 @@
+{
+  "version": 2,
+  "bands": [
+    {
+      "type": "split",
+      "left": [
+        {
+          "kind": "picture",
+          "col": 1,
+          "row": 1,
+          "w": 6,
+          "h": 65,
+          "ratio": 1,
+          "photo": "monde6.jpg"
+        }
+      ],
+      "right": [
+        {
+          "kind": "text",
+          "size": "m",
+          "col": 1,
+          "row": 1,
+          "w": 6,
+          "h": 65,
+          "title": "",
+          "text": "",
+          "entry": "main",
+          "own": 65
+        }
+      ]
+    },
+    {
+      "type": "split",
+      "left": [
+        {
+          "kind": "picture",
+          "col": 1,
+          "row": 1,
+          "w": 3,
+          "h": 33,
+          "ratio": 1,
+          "photo": "monde1.jpg"
+        },
+        {
+          "kind": "picture",
+          "col": 4,
+          "row": 1,
+          "w": 3,
+          "h": 33,
+          "ratio": 1,
+          "photo": "monde2.jpg"
+        }
+      ],
+      "right": [
+        {
+          "kind": "picture",
+          "col": 1,
+          "row": 1,
+          "w": 3,
+          "h": 33,
+          "ratio": 1,
+          "photo": "monde3.jpg"
+        },
+        {
+          "kind": "picture",
+          "col": 4,
+          "row": 1,
+          "w": 3,
+          "h": 33,
+          "ratio": 1,
+          "photo": "monde4.jpg"
+        }
+      ]
+    },
+    {
+      "type": "split",
+      "left": [
+        {
+          "kind": "picture",
+          "col": 1,
+          "row": 1,
+          "w": 6,
+          "h": 65,
+          "ratio": 1,
+          "photo": "monde5.jpg"
+        }
+      ],
+      "right": []
+    }
+  ]
+}

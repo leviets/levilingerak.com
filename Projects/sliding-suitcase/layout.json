@@ -1,0 +1,144 @@
+{
+  "version": 2,
+  "bands": [
+    {
+      "type": "split",
+      "left": [
+        {
+          "kind": "picture",
+          "col": 1,
+          "row": 1,
+          "w": 6,
+          "h": 65,
+          "ratio": 1,
+          "photo": "sliding-suitcase1.jpg"
+        }
+      ],
+      "right": [
+        {
+          "kind": "text",
+          "size": "m",
+          "col": 1,
+          "row": 1,
+          "w": 6,
+          "h": 65,
+          "title": "",
+          "text": "The suitcase has two parts: a frame and a sliding opening. Lay it down and pull the bottom out like a drawer; at the same time the top rolls open, so you can store things in both. The sliding part is made of thin slats glued onto one piece of fabric that runs in a groove around the frame, and it can be taken out completely. The handle is in two parts and only becomes one when the suitcase is closed, which keeps it shut.\n\nWalnut for the frame and handle: a hard wood, so the handle is strong and the case does not dent easily. Beech for the sliding part. Small magnets in the base hold an interchangeable inside. Shown here as renders and technical drawings.",
+          "entry": "main",
+          "own": 65
+        }
+      ]
+    },
+    {
+      "type": "split",
+      "left": [
+        {
+          "kind": "picture",
+          "col": 1,
+          "row": 1,
+          "w": 3,
+          "h": 33,
+          "ratio": 1,
+          "photo": "sliding-suitcase2.jpg"
+        },
+        {
+          "kind": "picture",
+          "col": 4,
+          "row": 1,
+          "w": 3,
+          "h": 33,
+          "ratio": 1,
+          "photo": "sliding-suitcase3.jpg"
+        }
+      ],
+      "right": [
+        {
+          "kind": "picture",
+          "col": 1,
+          "row": 1,
+          "w": 3,
+          "h": 25,
+          "ratio": 1.3333333333333333,
+          "photo": "sliding-suitcase4.jpg"
+        },
+        {
+          "kind": "picture",
+          "col": 4,
+          "row": 1,
+          "w": 3,
+          "h": 25,
+          "ratio": 1.3333333333333333,
+          "photo": "sliding-suitcase5.jpg"
+        }
+      ]
+    },
+    {
+      "type": "split",
+      "left": [
+        {
+          "kind": "picture",
+          "col": 1,
+          "row": 1,
+          "w": 3,
+          "h": 25,
+          "ratio": 1.3333333333333333,
+          "photo": "sliding-suitcase7.jpg"
+        },
+        {
+          "kind": "picture",
+          "col": 4,
+          "row": 1,
+          "w": 3,
+          "h": 25,
+          "ratio": 1.3333333333333333,
+          "photo": "sliding-suitcase8.jpg"
+        }
+      ],
+      "right": [
+        {
+          "kind": "picture",
+          "col": 1,
+          "row": 1,
+          "w": 3,
+          "h": 25,
+          "ratio": 1.3333333333333333,
+          "photo": "sliding-suitcase9.jpg"
+        },
+        {
+          "kind": "picture",
+          "col": 4,
+          "row": 1,
+          "w": 3,
+          "h": 25,
+          "ratio": 1.3333333333333333,
+          "photo": "sliding-suitcase10.jpg"
+        }
+      ]
+    },
+    {
+      "type": "split",
+      "left": [
+        {
+          "kind": "picture",
+          "col": 1,
+          "row": 1,
+          "w": 6,
+          "h": 49,
+          "ratio": 1.3333333333333333,
+          "photo": "sliding-suitcase11.jpg"
+        }
+      ],
+      "right": [
+        {
+          "kind": "picture",
+          "col": 1,
+          "row": 1,
+          "w": 6,
+          "h": 49,
+          "ratio": 1.3333333333333333,
+          "photo": "sliding-suitcase12.jpg"
+        }
+      ]
+    }
+  ]
+}

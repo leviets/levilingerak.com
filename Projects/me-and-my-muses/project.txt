@@ -19,10 +19,10 @@ Categories: Other
 # Wood = brown, Plastic = yellow, Metal = grey, Stone = green,
 # Textile = blue, Other = red.
 
-Date: 13-01-2025
+Date: 20-01-2025
 # DD-MM-YYYY. Shown right under the picture. Newest projects come first.
 
-Short description:
+Short description: Made as evidence of ownership of the small item in my hand. The assignment was to hand in a picture with my face and the object I am holding on it. I made it a little photo series where I also captured my seating furniture collection (my muses). The blur is there to prevent my naked body to be on the world wide web.
 # One sentence, shown at the top of the project page.
 
 Story title:
@@ -44,7 +44,7 @@ Techniques:
 Dimensions:
 # e.g. 40 x 30 x 25 cm
 
-Location:
+Location: Home
 # Where it was made, e.g. Eindhoven / name of school or workshop
 
 Made for:
@@ -53,13 +53,13 @@ Made for:
 Collaborators:
 # People who helped, e.g. Model: Name, Styling: Name
 
-Supervised by:
+Supervised by: -
 # Teacher, tutor or mentor who guided it
 
 Duration:
 # How long it took, e.g. 3 weeks or 40 hours
 
-Learnt:
+Learnt: Beginner Photography
 # What you learnt from it
 
 Exhibited:
@@ -76,9 +76,9 @@ Link:
 # Optional web address, e.g. a shop page or article (start with https://)
 
 # ---------------- HOME PAGE ----------------
-Size: 40%
+Size: 58%
 # Size of the picture on the home page, from 20% to 100%.
-# 100% = half the page width on a computer, 20% = a twentieth (very small).
+# 100% = half the page width on a computer, 20% = about a tenth (small).
 
 # ---------------- PICTURE TEXTS ----------------
 # A short text per picture: what it shows. Used as the picture's description
@@ -89,3 +89,13 @@ Picture me-and-my-muses3.jpg:
 Picture me-and-my-muses4.jpg:
 Picture me-and-my-muses5.jpg:
 Picture me-and-my-muses6.jpg:
+Picture me-and-my-muses7.jpg:
+Picture me-and-my-muses8.jpg:
+Picture me-and-my-muses9.jpg:
+Picture me-and-my-muses10.jpg:
+Picture me-and-my-muses11.jpg:
+Picture me-and-my-muses12.jpg:
+Picture me-and-my-muses13.jpg:
+Picture me-and-my-muses14.jpg:
+Picture me-and-my-muses15.jpg:
+Picture me-and-my-muses16.jpg:

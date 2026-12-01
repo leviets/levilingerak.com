@@ -1,66 +1,75 @@
 {
-  "version": 1,
+  "version": 2,
   "bands": [
     {
       "type": "split",
       "left": [
         {
-          "kind": "story",
+          "kind": "picture",
           "col": 1,
           "row": 1,
-          "w": 6,
-          "h": 16,
-          "size": "m"
+          "w": 3,
+          "h": 55,
+          "ratio": 0.5625,
+          "photo": "st-even2.jpg"
+        },
+        {
+          "kind": "picture",
+          "col": 4,
+          "row": 1,
+          "w": 3,
+          "h": 55,
+          "ratio": 0.5625,
+          "photo": "st-even6.jpg"
         }
       ],
       "right": [
         {
-          "kind": "picture",
+          "kind": "text",
           "col": 1,
           "row": 1,
           "w": 6,
-          "h": 13,
-          "ratio": 1.3333333333333333,
-          "photo": "st-even4.jpg"
+          "h": 50,
+          "size": "m",
+          "title": "Candle Holder Auction 2026 ",
+          "text": "For the Candle Holder Auction 2026 I made a balancing holder inspired by a vintage scale mechanisms. The mechanism is put together by a small hammered-in brass tube in between brass plating. The metal tubes are grinded while spinning to create a raw texture on the surface. \nThe concrete is molded in a custom 3D printed mold.\nI made two versions; one for myself and one for the auction. For the kept one I added red pigment in the concrete and added a layer of resin over it as a fininsh.\n\nThe white concrete version was sold at the auction for a successful price.",
+          "entry": "main",
+          "own": 49
         }
       ]
     },
     {
       "type": "split",
-      "left": [],
-      "right": [
+      "left": [
         {
-          "kind": "title",
-          "h": 4,
-          "size": "m",
-          "text": "",
-          "entry": "e6knav3v",
+          "kind": "picture",
           "col": 1,
           "row": 1,
-          "w": 6
-        },
+          "w": 6,
+          "h": 65,
+          "ratio": 1,
+          "photo": "st-even5.jpg"
+        }
+      ],
+      "right": [
         {
           "kind": "text",
-          "h": 8,
+          "h": 39,
           "size": "m",
           "text": "",
           "entry": "e6knav3v",
           "col": 1,
-          "row": 5,
-          "w": 6
-        }
-      ]
-    },
-    {
-      "type": "split",
-      "left": [],
-      "right": [
+          "row": 1,
+          "w": 6,
+          "title": "",
+          "own": 39
+        },
         {
           "kind": "picture",
           "col": 1,
           "row": 1,
           "w": 6,
-          "h": 17,
+          "h": 65,
           "ratio": 1,
           "photo": "st-even7.jpg"
         }

@@ -1,0 +1,76 @@
+{
+  "version": 2,
+  "bands": [
+    {
+      "type": "split",
+      "left": [
+        {
+          "kind": "picture",
+          "col": 1,
+          "row": 1,
+          "w": 6,
+          "h": 65,
+          "ratio": 1,
+          "photo": null
+        }
+      ],
+      "right": [
+        {
+          "kind": "text",
+          "size": "m",
+          "col": 1,
+          "row": 1,
+          "w": 6,
+          "h": 65,
+          "title": "",
+          "text": "The assignment was a stool, but it became something else: a wonderful art piece or table. It lacks some key stool features, like sturdiness, and its shape leans more towards a table, but I think it became an intriguing result. Six triangular parts rest on a crossed base and come together in a star.\n\nIf I sold it, I would ask 180 euros for its artistic value and the time it took to make. Not more, because of the cheaper wood, the lack of strength and the missing finishing layer.",
+          "entry": "main",
+          "own": 65
+        }
+      ]
+    },
+    {
+      "type": "split",
+      "left": [
+        {
+          "kind": "picture",
+          "col": 1,
+          "row": 1,
+          "w": 3,
+          "h": 33,
+          "ratio": 1,
+          "photo": "estoile3.jpg"
+        },
+        {
+          "kind": "picture",
+          "col": 4,
+          "row": 1,
+          "w": 3,
+          "h": 33,
+          "ratio": 1,
+          "photo": "estoile5.jpg"
+        }
+      ],
+      "right": [
+        {
+          "kind": "picture",
+          "col": 1,
+          "row": 1,
+          "w": 3,
+          "h": 33,
+          "ratio": 1,
+          "photo": "estoile1.jpg"
+        },
+        {
+          "kind": "picture",
+          "col": 4,
+          "row": 1,
+          "w": 3,
+          "h": 33,
+          "ratio": 1,
+          "photo": "estoile2.jpg"
+        }
+      ]
+    }
+  ]
+}

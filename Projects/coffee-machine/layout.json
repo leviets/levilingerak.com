@@ -1,0 +1,89 @@
+{
+    "version":  1,
+    "bands":  [
+                  {
+                      "type":  "split",
+                      "left":  [
+                                   {
+                                       "kind":  "story",
+                                       "size":  "m",
+                                       "col":  1,
+                                       "row":  1,
+                                       "w":  6,
+                                       "h":  33
+                                   }
+                               ],
+                      "right":  [
+                                    {
+                                        "kind":  "picture",
+                                        "col":  1,
+                                        "row":  1,
+                                        "w":  6,
+                                        "h":  85,
+                                        "ratio":  0.75,
+                                        "photo":  "coffee-machine7.jpg"
+                                    }
+                                ]
+                  },
+                  {
+                      "type":  "split",
+                      "left":  [
+                                   {
+                                       "kind":  "picture",
+                                       "col":  1,
+                                       "row":  1,
+                                       "w":  3,
+                                       "h":  42,
+                                       "ratio":  0.75,
+                                       "photo":  "coffee-machine8.jpg"
+                                   },
+                                   {
+                                       "kind":  "picture",
+                                       "col":  4,
+                                       "row":  1,
+                                       "w":  3,
+                                       "h":  42,
+                                       "ratio":  0.75,
+                                       "photo":  "coffee-machine1.jpg"
+                                   }
+                               ],
+                      "right":  [
+                                    {
+                                        "kind":  "picture",
+                                        "col":  1,
+                                        "row":  1,
+                                        "w":  3,
+                                        "h":  42,
+                                        "ratio":  0.75,
+                                        "photo":  "coffee-machine2.jpg"
+                                    },
+                                    {
+                                        "kind":  "picture",
+                                        "col":  4,
+                                        "row":  1,
+                                        "w":  3,
+                                        "h":  33,
+                                        "ratio":  1,
+                                        "photo":  "coffee-machine4.jpg"
+                                    }
+                                ]
+                  },
+                  {
+                      "type":  "split",
+                      "left":  [
+                                   {
+                                       "kind":  "picture",
+                                       "col":  1,
+                                       "row":  1,
+                                       "w":  6,
+                                       "h":  85,
+                                       "ratio":  0.7495,
+                                       "photo":  "coffee-machine5.jpg"
+                                   }
+                               ],
+                      "right":  [
+
+                                ]
+                  }
+              ]
+}

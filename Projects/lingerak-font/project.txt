@@ -22,7 +22,7 @@ Categories: Other
 Date: 19-12-2025
 # DD-MM-YYYY. Shown right under the picture. Newest projects come first.
 
-Short description:
+Short description: I was looking around for a font where the letter "o" was a perfect circle. A few showed up but none of them bit the bullet so I decided to make it myself. Starting off with a grid and building block system and slowly refining it to my liking.
 # One sentence, shown at the top of the project page.
 
 Story title:
@@ -34,13 +34,17 @@ Detailed description:
 Materials:
 # e.g. Walnut, beech, brass
 
+Other part:
+# Per material: what that part is, e.g. "Plastic part: the 3D-printed handle".
+# Shown across from the name on that material's page (in its colour), and in the facts.
+
 Techniques:
 # e.g. Hand-cut joinery, machine stitching, 3D printing
 
 Dimensions:
 # e.g. 40 x 30 x 25 cm
 
-Location:
+Location: Home
 # Where it was made, e.g. Eindhoven / name of school or workshop
 
 Made for:
@@ -49,13 +53,13 @@ Made for:
 Collaborators:
 # People who helped, e.g. Model: Name, Styling: Name
 
-Supervised by:
+Supervised by: -
 # Teacher, tutor or mentor who guided it
 
 Duration:
 # How long it took, e.g. 3 weeks or 40 hours
 
-Learnt:
+Learnt: Typography
 # What you learnt from it
 
 Exhibited:
@@ -72,9 +76,9 @@ Link:
 # Optional web address, e.g. a shop page or article (start with https://)
 
 # ---------------- HOME PAGE ----------------
-Size: 65%
+Size: 50%
 # Size of the picture on the home page, from 20% to 100%.
-# 100% = half the page width on a computer, 20% = a twentieth (very small).
+# 100% = half the page width on a computer, 20% = about a tenth (small).
 
 # ---------------- PICTURE TEXTS ----------------
 # A short text per picture: what it shows. Used as the picture's description

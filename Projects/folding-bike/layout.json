@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "bands": [
     {
       "type": "split",
@@ -9,7 +9,7 @@
           "col": 1,
           "row": 1,
           "w": 6,
-          "h": 13,
+          "h": 49,
           "ratio": 1.3333333333333333,
           "photo": "folding-bike6.jpg"
         }
@@ -20,7 +20,7 @@
           "col": 1,
           "row": 1,
           "w": 6,
-          "h": 17,
+          "h": 65,
           "ratio": 1,
           "photo": "folding-bike7.jpg"
         }
@@ -34,7 +34,7 @@
           "col": 1,
           "row": 1,
           "w": 6,
-          "h": 17,
+          "h": 65,
           "ratio": 1,
           "photo": "folding-bike8.jpg"
         }
@@ -45,7 +45,7 @@
           "col": 1,
           "row": 1,
           "w": 6,
-          "h": 17,
+          "h": 65,
           "ratio": 1,
           "photo": "folding-bike9.jpg"
         }
@@ -59,39 +59,9 @@
           "col": 1,
           "row": 1,
           "w": 6,
-          "h": 17,
+          "h": 65,
           "ratio": 1,
           "photo": "folding-bike10.jpg"
-        },
-        {
-          "kind": "text",
-          "col": 1,
-          "row": 18,
-          "w": 6,
-          "h": 8,
-          "size": "m",
-          "text": "",
-          "entry": "ej8wmisv"
-        },
-        {
-          "kind": "text",
-          "col": 1,
-          "row": 26,
-          "w": 6,
-          "h": 8,
-          "size": "m",
-          "text": "",
-          "entry": "enjs74se"
-        },
-        {
-          "kind": "text",
-          "col": 1,
-          "row": 34,
-          "w": 6,
-          "h": 8,
-          "size": "m",
-          "text": "",
-          "entry": "eiq948fv"
         }
       ],
       "right": [
@@ -100,7 +70,7 @@
           "col": 1,
           "row": 1,
           "w": 6,
-          "h": 17,
+          "h": 65,
           "ratio": 1,
           "photo": "folding-bike11.jpg"
         }

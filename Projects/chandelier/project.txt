@@ -5,7 +5,7 @@
 #  - A long text may continue on the next lines (no colon needed).
 # ================================================================
 
-Project name: Chandelier
+Project name: Replika
 # Leave empty to use the folder name.
 
 What it is: Lamp
@@ -78,16 +78,25 @@ Link:
 # Optional web address, e.g. a shop page or article (start with https://)
 
 # ---------------- HOME PAGE ----------------
-Size: 85%
+Size: 41%
 # Size of the picture on the home page, from 20% to 100%.
-# 100% = half the page width on a computer, 20% = a twentieth (very small).
+# 100% = half the page width on a computer, 20% = about a tenth (small).
 
 # ---------------- PICTURE TEXTS ----------------
 # A short text per picture: what it shows. Used as the picture's description
 # on the site (and, if turned on, shown under the picture).
+Picture chandelier7.jpg:
+Picture chandelier8.jpg:
 Picture chandelier1.jpg:
 Picture chandelier2.jpg:
 Picture chandelier3.jpg:
 Picture chandelier4.jpg:
 Picture chandelier5.jpg:
 Picture chandelier6.jpg:
+Picture chandelier9.jpg:
+Picture chandelier10.jpg:
+Picture chandelier11.jpg:
+Picture chandelier12.jpg:
+Picture chandelier13.jpg:
+Picture chandelier14.jpg:
+Picture chandelier15.jpg:

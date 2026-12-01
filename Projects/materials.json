@@ -1,42 +1,101 @@
 {
-  "_help": "Made by the Site Editor (Materials tab): the colour of each material, the text beside its name on its page, and the background (\"free\": floating balls, \"projects\": a ball behind every project).",
+  "_help": "Made by the Site Editor (Materials tab): the colour of each material, the text beside its name on its page, the order of the projects on its page (\"order\"), and the background (\"free\": floating balls, \"projects\": a ball behind every project).",
   "background": "free",
   "materials": [
     {
       "id": "wood",
       "name": "Wood",
       "color": "#d08925",
-      "description": "I learned to work with wood at HMC Amsterdam and quickly got comfortable with it."
-    },
-    {
-      "id": "plastic",
-      "name": "Plastic",
-      "color": "#f3bf30",
-      "description": "I bought my first 3D printer years ago as hobby which quickly led to 3D modelling become a sketch tool for me. This led me to currently print comfortably with different materials to create molds, jigs, mechanical parts or prototypes."
+      "description": "I learned to work with wood at HMC Amsterdam and quickly got comfortable with it.",
+      "order": [
+        "drawers-desk",
+        "hayer",
+        "sliding-suitcase",
+        "folded-vase",
+        "drawers-chair",
+        "nr-193-nr-202",
+        "coffee-machine",
+        "magdalena",
+        "hand",
+        "dion",
+        "estoile",
+        "monde",
+        "tensegrity-table",
+        "boj"
+      ]
     },
     {
       "id": "metal",
       "name": "Metal",
       "color": "#737c82",
-      "description": "I learned translating my previous Origami interest in to metal in the metal workshop at the Design Academy Eindhoven. It quickly became one of my more used material; from bending to grinding to currently learning how to weld."
-    },
-    {
-      "id": "stone",
-      "name": "Stone",
-      "color": "#519541",
-      "description": "I bought a small kiln for my SO to experiment with. Which in the end came to be a gift for myself too.\nConcrete is everywhere and thus sparked my interest to learn and someday master."
+      "description": "I learned translating my previous Origami interest in to metal in the metal workshop at the Design Academy Eindhoven. It quickly became one of my more used material; from bending to grinding to currently learning how to weld.",
+      "order": [
+        "coffee-machine",
+        "metal-stool",
+        "st-even",
+        "oso",
+        "lamp",
+        "drawers-desk",
+        "nr-193-nr-202"
+      ]
     },
     {
       "id": "textile",
       "name": "Textile",
       "color": "#3d6fa9",
-      "description": "My grandma's gave me their sewing machines. But two wasn't enough. \nI quickly learned that next to woven sheets and fashion the machines themselves also interest me and thus led me to own 6 different ones with a preference to old work horses."
+      "description": "My grandma's gave me their sewing machines. But two wasn't enough. \nI quickly learned that next to woven sheets and fashion the machines themselves also interest me and thus led me to own 6 different ones with a preference to old work horses.",
+      "order": [
+        "hand",
+        "melle-l",
+        "drawers-chair",
+        "ween",
+        "paro_tee",
+        "denim-tee"
+      ]
+    },
+    {
+      "id": "plastic",
+      "name": "Plastic",
+      "color": "#f3bf30",
+      "description": "I bought my first 3D printer years ago as hobby which quickly led to 3D modelling become a sketch tool for me. This led me to currently print comfortably with different materials to create molds, jigs, mechanical parts or prototypes.",
+      "order": [
+        "lamp",
+        "oso",
+        "beet-projector2",
+        "hand",
+        "coffee-machine",
+        "ruis",
+        "chandelier",
+        "chairly",
+        "folded-vase",
+        "o-bag",
+        "folding-bike"
+      ]
+    },
+    {
+      "id": "stone",
+      "name": "Stone",
+      "color": "#519541",
+      "description": "I bought a small kiln for my SO to experiment with. Which in the end came to be a gift for myself too.\nConcrete is everywhere and thus sparked my interest to learn and someday master.",
+      "order": [
+        "beet-projector2",
+        "st-even",
+        "tower",
+        "horse-mug"
+      ]
     },
     {
       "id": "other",
       "name": "Other",
       "color": "#ea3e3e",
-      "description": "Why limit yourself?"
+      "description": "Why limit yourself?",
+      "order": [
+        "the-art-is-always-better",
+        "me-and-my-muses",
+        "lingerak-font",
+        "clothing-photo-shoot",
+        "folding-bike"
+      ]
     }
   ]
 }

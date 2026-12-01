@@ -1,0 +1,129 @@
+{
+  "version": 2,
+  "bands": [
+    {
+      "type": "split",
+      "left": [
+        {
+          "kind": "picture",
+          "col": 1,
+          "row": 1,
+          "w": 6,
+          "h": 85,
+          "ratio": 0.75,
+          "photo": "drawers-desk3.jpg"
+        }
+      ],
+      "right": [
+        {
+          "kind": "text",
+          "size": "m",
+          "title": "The Design",
+          "text": "When woodworking the part I dislike the most is gluing. So I challenged myself not to use glue in my workstation design. I also wanted to have an adjustable height for possible standing. I chose teak wood because it is also not the biggest fan of glue. And ended up developing a design where the adjustability became its main characteristic. \n\nThe mechanism is evened out by counterweights which makes the user able to lift the tabletop safely without much effort to change its 3 different heights; Sitting, Presenting, and standing. Which can also be angled diagonally to make it a drawing table. \n\nThe assignment also required a storage solution which ended up being multiple different sized baskets made to fit the horizontal beams on the frame.\n\nAfter choosing the same studio twice I got the same assignment which this time meant to upgrade my desk. Because it felt quite finished I added a fitting chair to make the set complete.\n\nDrawer's Chair",
+          "entry": "egf7xw9p",
+          "col": 1,
+          "row": 1,
+          "w": 6,
+          "h": 85,
+          "own": 85
+        }
+      ]
+    },
+    {
+      "type": "split",
+      "left": [
+        {
+          "kind": "picture",
+          "col": 1,
+          "row": 1,
+          "w": 6,
+          "h": 49,
+          "ratio": 1.3333333333333333,
+          "photo": "drawers-desk9.jpg"
+        }
+      ],
+      "right": [
+        {
+          "kind": "text",
+          "size": "m",
+          "col": 1,
+          "row": 1,
+          "w": 6,
+          "h": 38,
+          "title": "Woodwork",
+          "text": "I luckily had some woodwork experience and Teak wood laying around which led me to build a strong frame to hold up an adjustable tabletop. The tabletop consist of a frame with a glass panel routed in. This tabletop has two tubes under it. One is to connect a steel cable to and the other is to rest in a groove in the main framework. The wood is precisely drilled with jigs and after the semester re-sanded and oiled.",
+          "entry": "main",
+          "own": 30
+        }
+      ]
+    },
+    {
+      "type": "split",
+      "left": [
+        {
+          "kind": "picture",
+          "col": 1,
+          "row": 1,
+          "w": 6,
+          "h": 49,
+          "ratio": 1.3333333333333333,
+          "photo": "drawers-desk10.jpg"
+        }
+      ],
+      "right": [
+        {
+          "kind": "text",
+          "size": "m",
+          "title": "Aluminum",
+          "text": "The aluminum parts are precisely cut on a sheet cutter. These 28 of the same pieces are then placed in a 3D printed drilling jig to make sure that all 8 holes per part are precisely drilled. Around half of the pieces are bent in the middle to support the horizontal beam. The glass sheet is also held in place by these pieces.",
+          "entry": "e1qrxbw9",
+          "col": 1,
+          "row": 1,
+          "w": 6,
+          "h": 31,
+          "own": 30
+        }
+      ]
+    },
+    {
+      "type": "split",
+      "left": [
+        {
+          "kind": "picture",
+          "col": 1,
+          "row": 1,
+          "w": 6,
+          "h": 38,
+          "ratio": 1.7777777777777777,
+          "photo": "drawers-desk13.jpg"
+        }
+      ],
+      "right": [
+        {
+          "kind": "picture",
+          "col": 1,
+          "row": 1,
+          "w": 6,
+          "h": 38,
+          "ratio": 1.7777777777777777,
+          "photo": "drawers-desk12.jpg"
+        }
+      ]
+    },
+    {
+      "type": "full",
+      "blocks": [
+        {
+          "kind": "picture",
+          "col": 1,
+          "row": 1,
+          "w": 12,
+          "h": 74,
+          "ratio": 1.7777777777777777,
+          "photo": "drawers-desk14.jpg"
+        }
+      ],
+      "joins": true
+    }
+  ]
+}

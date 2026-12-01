@@ -1,0 +1,54 @@
+{
+    "version":  1,
+    "bands":  [
+                  {
+                      "type":  "split",
+                      "left":  [
+                                   {
+                                       "kind":  "story",
+                                       "size":  "m",
+                                       "col":  1,
+                                       "row":  1,
+                                       "w":  6,
+                                       "h":  33
+                                   }
+                               ],
+                      "right":  [
+                                    {
+                                        "kind":  "picture",
+                                        "col":  1,
+                                        "row":  1,
+                                        "w":  6,
+                                        "h":  49,
+                                        "ratio":  1.3333,
+                                        "photo":  "ruis2.jpg"
+                                    }
+                                ]
+                  },
+                  {
+                      "type":  "split",
+                      "left":  [
+                                   {
+                                       "kind":  "picture",
+                                       "col":  1,
+                                       "row":  1,
+                                       "w":  6,
+                                       "h":  49,
+                                       "ratio":  1.3333,
+                                       "photo":  "ruis3.jpg"
+                                   }
+                               ],
+                      "right":  [
+                                    {
+                                        "kind":  "picture",
+                                        "col":  1,
+                                        "row":  1,
+                                        "w":  6,
+                                        "h":  49,
+                                        "ratio":  1.3333,
+                                        "photo":  "ruis4.jpg"
+                                    }
+                                ]
+                  }
+              ]
+}

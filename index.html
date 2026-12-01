@@ -7,6 +7,10 @@
     <title>Levi Lingerak — Portfolio</title>
     <link rel="icon" type="image/png" href="Profile/Pictures/logo.png">
     <link rel="apple-touch-icon" href="Profile/Pictures/logo.png">
+    <!-- The fonts load first, so the text never shows in a stand-in font and then switches (style.css: .fonts-wait). -->
+    <link rel="preload" href="Fonts/Levilingerak/Levilingerak.otf" as="font" type="font/otf" crossorigin>
+    <link rel="preload" href="Fonts/Jost/Jost-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin>
+    <script>document.documentElement.classList.add('fonts-wait'); setTimeout(function () { document.documentElement.classList.remove('fonts-wait'); }, 3000);</script>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="layout.css">
 </head>

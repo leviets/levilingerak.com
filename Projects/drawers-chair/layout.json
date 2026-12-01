@@ -1,0 +1,29 @@
+{
+    "version":  1,
+    "bands":  [
+                  {
+                      "type":  "split",
+                      "left":  [
+                                   {
+                                       "kind":  "story",
+                                       "size":  "m",
+                                       "col":  1,
+                                       "row":  1,
+                                       "w":  6,
+                                       "h":  33
+                                   }
+                               ],
+                      "right":  [
+                                    {
+                                        "kind":  "picture",
+                                        "col":  1,
+                                        "row":  1,
+                                        "w":  6,
+                                        "h":  85,
+                                        "ratio":  0.75,
+                                        "photo":  "drawers-chair1.jpg"
+                                    }
+                                ]
+                  }
+              ]
+}

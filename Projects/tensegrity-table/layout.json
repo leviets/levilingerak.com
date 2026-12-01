@@ -1,0 +1,91 @@
+{
+  "version": 2,
+  "bands": [
+    {
+      "type": "split",
+      "left": [
+        {
+          "kind": "picture",
+          "col": 1,
+          "row": 1,
+          "w": 6,
+          "h": 85,
+          "ratio": 0.7491,
+          "photo": "tensegrity-table8.jpg"
+        }
+      ],
+      "right": [
+        {
+          "kind": "text",
+          "size": "m",
+          "col": 1,
+          "row": 1,
+          "w": 6,
+          "h": 85,
+          "title": "",
+          "text": "Two Z-shaped wooden frames hook into each other without touching. Thin cables between them carry the load, so the upper frame and its glass top look as if they float above the base.",
+          "entry": "main",
+          "own": 85
+        }
+      ]
+    },
+    {
+      "type": "split",
+      "left": [
+        {
+          "kind": "picture",
+          "col": 1,
+          "row": 1,
+          "w": 3,
+          "h": 20,
+          "ratio": 1.7777777777777777,
+          "photo": "tensegrity-table10.jpg"
+        },
+        {
+          "kind": "picture",
+          "col": 4,
+          "row": 1,
+          "w": 3,
+          "h": 20,
+          "ratio": 1.7777777777777777,
+          "photo": "tensegrity-table11.jpg"
+        }
+      ],
+      "right": [
+        {
+          "kind": "picture",
+          "col": 1,
+          "row": 1,
+          "w": 3,
+          "h": 20,
+          "ratio": 1.7777777777777777,
+          "photo": "tensegrity-table12.jpg"
+        },
+        {
+          "kind": "picture",
+          "col": 4,
+          "row": 1,
+          "w": 3,
+          "h": 20,
+          "ratio": 1.7777777777777777,
+          "photo": "tensegrity-table13.jpg"
+        }
+      ]
+    },
+    {
+      "type": "split",
+      "left": [
+        {
+          "kind": "picture",
+          "col": 1,
+          "row": 1,
+          "w": 6,
+          "h": 38,
+          "ratio": 1.7777777777777777,
+          "photo": "tensegrity-table14.jpg"
+        }
+      ],
+      "right": []
+    }
+  ]
+}

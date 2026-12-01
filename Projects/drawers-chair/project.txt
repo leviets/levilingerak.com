@@ -34,8 +34,8 @@ Detailed description:
 Materials: Teak Wood, Leather, Door Hinges, Foam
 # e.g. Walnut, beech, brass
 
-Wood part: Teak Wood
-Textile part: Leather Blocks
+Wood part: Teak
+Textile part: Leather
 # Per material: what that part is, e.g. "Plastic part: the 3D-printed handle".
 # Shown across from the name on that material's page (in its colour), and in the facts.
 
@@ -79,7 +79,7 @@ Link:
 # ---------------- HOME PAGE ----------------
 Size: 80%
 # Size of the picture on the home page, from 20% to 100%.
-# 100% = half the page width on a computer, 20% = a twentieth (very small).
+# 100% = half the page width on a computer, 20% = about a tenth (small).
 
 # ---------------- PICTURE TEXTS ----------------
 # A short text per picture: what it shows. Used as the picture's description

@@ -37,6 +37,14 @@ function parseCategories(value) {
 }
 
 const EVENT_COLOR = { color: '#1f1813', ink: '#1f1813' };   // events: plain black
+// Links to other projects in a text (layout.js: richText) take the colour of that project's main category.
+function colourProjectLinks(root) {
+    root.querySelectorAll('a.project-link').forEach(a => {
+        const p = projects.find(x => 'project/' + x.folder === a.getAttribute('href').slice(1));
+        if (p) setColor(a, p.isEvent ? 'event' : p.categories[0]);
+    });
+}
+
 function setColor(el, categoryId) {
     const category = categoryId === 'event' ? EVENT_COLOR : categoryById[categoryId] || categoryById.other;
     el.style.setProperty('--project-color', category.color);
@@ -82,7 +90,8 @@ function route() {
         }
     }
 
-    if (pageName !== 'project') showFilm(null);      // a film stops playing when you leave its page
+    if (pageName !== 'project') { showFilm(null); if (topPlayStop) topPlayStop(); }   // a film stops playing when you leave its page
+    document.body.classList.toggle('white-page', pageName === 'project');   // (project pages are white: style.css)
     pages.forEach(page => page.classList.toggle('active', page.dataset.pageSection === pageName));
     navLinks.forEach(link => {
         const isActive = link.dataset.page === navName;
@@ -90,7 +99,9 @@ function route() {
         if (isActive) link.setAttribute('aria-current', 'page');
         else link.removeAttribute('aria-current');
     });
-    window.scrollTo({ top: 0 });
+    // (to or from a project: at the top at once, while nothing of the page can be seen, so no scrolling is seen;
+    // elsewhere the page scrolls up smoothly: style.css html)
+    window.scrollTo({ top: 0, behavior: pageName === 'project' || pageFaded() ? 'instant' : 'auto' });
     requestAnimationFrame(updateBarName);   // (the name in the top bar: on a material page straight away)
     requestAnimationFrame(() => arrangeBlobs(categoryById[pageName === 'category' ? hash : ''] ? hash : null));   // the background follows
 }
@@ -101,7 +112,71 @@ function go(pageName) {
 }
 
 document.querySelectorAll('.nav-link').forEach(link => link.addEventListener('click', () => go(link.dataset.page)));
-window.addEventListener('hashchange', route);
+window.addEventListener('hashchange', changePage);
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';   // (back: the old page doesn't jump while it fades; every page starts at the top)
+
+// ---- To a project page: what is on the page fades out (not the header), then the project fades in. Meanwhile the
+// balls in the background calmly move out of sight (sendBalls), also while the project is already there. Away from
+// a project: it fades out, the next page fades in and the balls move back. The page changes while nothing of it
+// can be seen (style.css: .page-faded). ----
+const FADE_AWAY = 500, FADE_IN = 550;          // opening a project: the page fading out, and the project fading in (ms)
+const BACK_AWAY = 325, BACK_IN = 450;          // leaving one: a little quicker
+const pageFaded = () => document.body.classList.contains('page-faded');
+const pageOpacity = () => Number(getComputedStyle(document.querySelector('main')).opacity);
+const pause = ms => new Promise(done => setTimeout(done, ms));
+let fadeRun = 0;
+let openingProject = false;                    // (on the way to a project: the balls go, or stay away)
+async function changePage() {
+    const hash = decodeURIComponent(window.location.hash.slice(1));
+    const opening = hash.startsWith('project/');
+    const onProject = document.getElementById('project').classList.contains('active');
+    if (reduceMotion || !projectsLoaded || !(opening || onProject || pageFaded())) { route(); return; }
+    const run = ++fadeRun;                     // (a newer click takes over from here: the last one wins)
+    const [away, back] = opening ? [FADE_AWAY, FADE_IN] : [BACK_AWAY, BACK_IN];
+    const left = away * pageOpacity();         // (already partly faded: only the rest)
+    document.body.style.setProperty('--page-fade', left + 'ms');
+    document.body.classList.add('page-faded');
+    openingProject = opening;
+    if (opening) sendBalls(true);              // (back again: once the next page is there, arrangeBlobs)
+    const project = opening && projects.find(p => p.folder === hash.slice(8));
+    const ready = project ? Promise.race([prepareProject(project), pause(2500)]) : null;
+    await Promise.all([pause(left), ready]);
+    await fullyGone(run);
+    if (run !== fadeRun) return;
+    if (gliding) stopGlide();                  // (a home page still gliding doesn't move the next page)
+    try { route(); } catch (e) { console.error(e); }       // (never stay empty)
+    openingProject = false;
+    await pause(60);                           // (the new page is laid out, then its pictures in sight are waited for)
+    if (opening) await Promise.race([picturesInSight(), pause(1500)]);
+    if (run !== fadeRun) return;
+    document.body.style.setProperty('--page-fade', back + 'ms');
+    document.body.classList.remove('page-faded');
+}
+// Wait until the page really is gone from the screen. (A slow computer or phone starts and draws the fade later
+// than the clock says: changing pages by the clock would show a jump.) Never longer than 4 seconds.
+async function fullyGone(run) {
+    const frame = () => Promise.race([new Promise(requestAnimationFrame), pause(300)]);
+    const until = performance.now() + 4000;
+    while (run === fadeRun && performance.now() < until && pageOpacity() > 0.005) await frame();
+    await frame();
+    await frame();                             // (that last bit has been drawn too)
+}
+// While the page fades out: the project's design and its top pictures are already fetched.
+function prepareProject(project) {
+    const top = project.top.map(file => project.media[project.mediaFiles.indexOf(file)]).filter(Boolean);
+    top.forEach(item => { new Image().src = item.url; });
+    return loadLayout(project);
+}
+function picturesInSight() {
+    const inSight = [...document.querySelectorAll('#project img')].filter(img => {
+        const r = img.getBoundingClientRect();
+        return r.width && r.top < window.innerHeight && !img.complete;
+    });
+    return Promise.all(inSight.map(img => new Promise(done => {
+        img.addEventListener('load', done, { once: true });
+        img.addEventListener('error', done, { once: true });
+    })));
+}
 
 // ---- Category page: every project that lists this material ----
 function renderCategory(id) {
@@ -114,6 +189,15 @@ function renderCategory(id) {
     desc.hidden = !category.description;
     document.title = `${category.name} — Levi Lingerak`;
 
+    // The order: as dragged in the Site Editor (Materials tab: "order" in materials.json); projects not
+    // placed there yet come after them, newest first.
+    const grid = document.getElementById('project-grid');
+    const order = category.order || [];
+    const rank = card => { const i = order.indexOf(card.project.folder); return i < 0 ? Infinity : i; };
+    [...grid.querySelectorAll('.project')]
+        .sort((a, b) => rank(a) - rank(b) || (b.project.date ?? -Infinity) - (a.project.date ?? -Infinity))
+        .forEach(card => grid.append(card));
+
     let visible = 0;
     document.querySelectorAll('#project-grid .project').forEach(card => {
         // (Work in progress stays on the home page only.)
@@ -122,8 +206,9 @@ function renderCategory(id) {
         if (!show) return;
         // On a material page every project takes that material's colour.
         setColor(card, id);
-        // Up to 3 items ("3D printed hinges, zip, tubes"), one under the other.
-        card.querySelector('.project-part').textContent = (card.project.parts[id] || '').split(',').map(s => s.trim()).filter(Boolean).slice(0, 3).join('\n');
+        // Up to 3 items ("3D printed hinges, zip, tubes"), one under the other. (Not on the Other page: that
+        // one isn't a material, it holds the other projects.)
+        card.querySelector('.project-part').textContent = id === 'other' ? '' : (card.project.parts[id] || '').split(',').map(s => s.trim()).filter(Boolean).slice(0, 3).join('\n');
         visible++;
     });
     layoutWall();
@@ -251,9 +336,7 @@ function introParts(text) {
 
 function toParagraphs(text) {
     return text.split(/\n{2,}/).map(part => {
-        const p = document.createElement('p');
-        p.textContent = part;
-        return p;
+        return PageLayout.richText(document.createElement('p'), part);   // (with links to other projects: layout.js)
     });
 }
 
@@ -269,11 +352,11 @@ function parseDate(value) {
     return null;
 }
 
-// "12-12-2023" -> "12 Dec 2023"; a year alone stays a year.
+// "12-12-2023" -> "Dec 2023" (only the month and year, everywhere); a year alone stays a year.
 function formatDate(raw, time) {
     if (!raw) return '';
     if (time === null || /^\d{4}$/.test(raw.trim())) return raw.trim();
-    return new Date(time).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    return new Date(time).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
 }
 
 // Size 20-100 (%), as typed in project.txt.
@@ -288,8 +371,12 @@ function folderToName(folder) {
     return name.charAt(0).toUpperCase() + name.slice(1);
 }
 
+// A photo's address. Photos with an AI version that is switched on ("ai" in projects.json: colour-graded to the
+// shared studio backdrop and lined up for the slideshows) come from Pictures/ai/; the photo itself stays as it was.
+const aiPhotos = {};          // folder -> Set of file names that use their AI version
 function mediaUrl(folder, file) {
-    return encodeURI(`Projects/${folder}/Pictures/${file}`);
+    const ai = aiPhotos[folder] && aiPhotos[folder].has(file) ? 'ai/' : '';
+    return encodeURI(`Projects/${folder}/Pictures/${ai}${file}`);
 }
 
 // Same "random" numbers for a project every visit, so the layout doesn't jump around.
@@ -310,6 +397,7 @@ async function loadProject(entry, index) {
         if (response.ok) data = parseInfoFile(await response.text(), PROJECT_KEYS);
     } catch (e) { /* no project.txt: use defaults */ }
 
+    aiPhotos[entry.folder] = new Set(Array.isArray(entry.ai) ? entry.ai : []);
     const media = (entry.media || []).map(file => ({
         url: mediaUrl(entry.folder, file),
         isVideo: VIDEO_EXT.test(file),
@@ -339,33 +427,28 @@ async function loadProject(entry, index) {
         short: data['short description'] || '',
         storyTitle: (data['story title'] || '').trim(),   // a title above the story (optional)
         detail: data['detailed description'] || '',
-        // Every fact is always listed, in the same order; one that isn't filled in shows a stripe.
-        // (Events only have the facts that fit an event. A link is only shown when there is one.)
-        facts: [
-            [isEvent ? 'Type' : categories.length > 1 ? 'Categories' : 'Category', categoryNames],
+        // The facts: only the five that matter most, always in this order; one that isn't filled in shows a stripe.
+        // (Events keep the facts they had; a link only when there is one.)
+        facts: (isEvent ? [
+            ['Type', categoryNames],
             ['Date', formatDate(rawDate, date)],
-            ...(isEvent ? [] : [
-                ['Materials', data['materials']],
-                ...categories.map(id => [categoryById[id].name + ' part', data[id + ' part']]),
-                ['Techniques', data['techniques']],
-                ['Dimensions', data['dimensions']]]),
-            ['Location', data['location']],
-            ...(isEvent ? [] : [
-                ['Made for', data['made for']],
-                ['Collaborators', data['collaborators']],
-                ['Supervised by', data['supervised by']],
-                ['Duration', data['duration']],
-                ['Learnt', data['learnt']]]),
+            ['Where', data['location']],
             ['Exhibited', data['exhibited']],
-            ...(isEvent ? [] : [['For sale', data['for sale']]]),
             ['Photography', data['photography']],
             ['Link', data['link']]
-        ].map(([label, value]) => [label, (value || '').trim() || (label === 'Link' ? '' : '—')])
+        ] : [
+            ['Main category', categories.length ? categoryById[categories[0]].name : ''],   // (the first of its materials: also its colour)
+            ['Date', formatDate(rawDate, date)],
+            ['Where', data['location']],
+            ['Guidance', data['supervised by']],
+            ['Learnt', data['learnt']]
+        ]).map(([label, value]) => [label, (value || '').trim() || (label === 'Link' ? '' : '—')])
          .filter(([, value]) => value),
         size: parseSize(data['size']),
         frame: parseFrame(entry.frame),   // proportion of the cover's frame, e.g. 16 / 9
         // "page": false -> no project page; "wip": true -> work in progress: shown blurred, not clickable.
         wip: entry.wip === true,
+        playButton: entry.play !== false,      // (a play button on the main picture of its page; off in the Site Editor: "play": false)
         hasPage: entry.page !== false && entry.wip !== true,
         // A film: "youtube" (the video's id) plays at the top of the project page; "hover" is a few silent
         // seconds of it that play over the thumbnail on hover (both written by the Site Editor).
@@ -376,10 +459,11 @@ async function loadProject(entry, index) {
         // "reverse": the hover goes back and forth (photos 1-2-3-2-1; a clip has it built in by the Site Editor).
         reverse: !!entry.reverse,
         cover: cover ? cover.url : null,
-        // The pictures at the top of the project page, right of the title: "top" in projects.json, one wide
+        // The pictures at the top of the project page, left of the title: "top" in projects.json, one wide
         // picture or two upright ones side by side (chosen in the Site Editor). Without it: no picture there.
         top: [].concat(entry.top || []).filter(file => (entry.media || []).includes(file)).slice(0, 2),
         mediaFiles: entry.media || [],    // file names, for a designed page (layout.json)
+        copies: entry.copies || {},       // duplicated photos (Site Editor): not on an automatic page (no picture twice)
         media
     };
 }
@@ -513,7 +597,7 @@ function hoverClip(card, imageBox, url) {
     let rest = 0, wait = 0, hovering = false;
     // Fade in only once a moving frame is really on screen (not while the first frames are still decoding).
     const show = () => { if (hovering) imageBox.classList.add('is-playing'); };
-    card.addEventListener('mouseenter', () => {
+    const on = () => {
         hovering = true;
         clearTimeout(rest);
         clearTimeout(wait);
@@ -525,13 +609,17 @@ function hoverClip(card, imageBox, url) {
                 else show();
             }).catch(() => {});
         }, HOVER_ANIMATION_MS);
-    });
-    card.addEventListener('mouseleave', () => {
+    };
+    const off = () => {
         hovering = false;
         clearTimeout(wait);
         imageBox.classList.remove('is-playing');
         rest = setTimeout(() => { clip.pause(); clip.currentTime = 0; }, 400);   // after it has faded out
-    });
+    };
+    card.addEventListener('mouseenter', on);
+    card.addEventListener('mouseleave', off);
+    card.addEventListener('hold-start', on);    // (a phone: a thumb held on the picture)
+    card.addEventListener('hold-end', off);
     return clip;
 }
 
@@ -587,14 +675,14 @@ function hoverPictures(card, imageBox, urls, backAndForth = false) {
         // A picture that hasn't loaded yet waits (the one before stays visible meanwhile).
         if (pic.complete && pic.naturalWidth) reveal(); else pic.addEventListener('load', reveal, { once: true });
     };
-    const start = () => {
+    const start = soon => {
         clearTimeout(wait);
         clearInterval(timer);
         wait = setTimeout(() => {
             step = 0;
             show(order[0]);
             if (slides.length > 1) timer = setInterval(() => { step = (step + 1) % order.length; show(order[step]); }, SLIDE_MS);
-        }, HOVER_DELAY);
+        }, soon === true ? 120 : HOVER_DELAY);   // (a held thumb has waited already)
     };
     const stop = () => {
         clearTimeout(wait);
@@ -602,12 +690,58 @@ function hoverPictures(card, imageBox, urls, backAndForth = false) {
         at = -1;
         slides.forEach(pic => pic.classList.remove('is-shown'));    // all fade out together: the cover again
     };
-    card.addEventListener('mouseenter', start);
+    card.addEventListener('mouseenter', () => start());
     card.addEventListener('mouseleave', stop);
-    card.addEventListener('focusin', start);
+    card.addEventListener('focusin', () => start());
     card.addEventListener('focusout', stop);
+    card.addEventListener('hold-start', () => start(true));   // (a phone: a thumb held on the picture)
+    card.addEventListener('hold-end', stop);
     return slides;
 }
+
+// ---- Phones: a thumb held still on a picture does what the mouse does on a computer: the picture comes
+// forward (style.css: .is-held) and its slideshow or clip plays, until the thumb lets go. A short tap still
+// opens the project; a swipe still scrolls. ----
+const HOLD_MS = 300;
+let holdTimer = 0, holdFrom = null, heldCard = null, holdJustUsed = false;
+const endHold = () => {
+    clearTimeout(holdTimer);
+    holdFrom = null;
+    if (!heldCard) return;
+    heldCard.classList.remove('is-held');
+    heldCard.dispatchEvent(new Event('hold-end'));
+    heldCard = null;
+};
+document.addEventListener('touchstart', e => {
+    endHold();
+    const card = e.target.closest && e.target.closest('.home-project, .project');
+    if (!card || e.touches.length > 1) return;
+    holdJustUsed = false;
+    holdFrom = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    holdTimer = setTimeout(() => {
+        heldCard = card;
+        holdJustUsed = true;
+        card.classList.add('is-held');
+        card.dispatchEvent(new Event('hold-start'));
+    }, HOLD_MS);
+}, { passive: true });
+document.addEventListener('touchmove', e => {
+    if (heldCard) { e.preventDefault(); return; }   // (while held, the page stays still)
+    if (!holdFrom) return;
+    const t = e.touches[0];
+    if (Math.hypot(t.clientX - holdFrom.x, t.clientY - holdFrom.y) > 10) endHold();   // (a swipe: scrolling)
+}, { passive: false });
+document.addEventListener('touchend', endHold);
+document.addEventListener('touchcancel', endHold);
+// (letting go after holding doesn't open the project; and no "save picture" menu pops up)
+document.addEventListener('click', e => {
+    if (!holdJustUsed) return;
+    holdJustUsed = false;
+    if (e.target.closest && e.target.closest('.home-project, .project')) { e.preventDefault(); e.stopPropagation(); }
+}, true);
+document.addEventListener('contextmenu', e => {
+    if (e.target.closest && e.target.closest('.home-project, .project')) e.preventDefault();
+});
 
 // The soft edges go on `target`: the picture itself, or the box holding it with its hover clip or pictures.
 function softEdges(img, target) {
@@ -637,10 +771,6 @@ function renderHome() {
     svg.setAttribute('aria-hidden', 'true');
     container.append(svg);
 
-    const startLabel = document.createElement('p');
-    startLabel.className = 'path-label path-start';
-    startLabel.textContent = 'Born · 2002';   // the line starts at birth
-    container.append(startLabel);
 
     // Events (e.g. Dutch Design Week) are not on the home timeline: they have their own path on the Info page.
     homeItems = projects.filter(project => !project.isEvent).map(project => {
@@ -807,16 +937,17 @@ function layoutHome() {
     if (!W || !homeItems.length) return;
 
     // Width of a square in % of the page: [size 20%, size 100%].
-    // Computer: a twentieth up to half the page. Tablet and phone: relatively bigger.
-    const [minPct, maxPct] = W < 440 ? [16, 80] : W < 760 ? [10, 50] : [5, 50];
+    // Computer: about a tenth (9%) up to half the page. Tablet and phone: relatively bigger.
+    const [minPct, maxPct] = W < 440 ? [24, 80] : W < 760 ? [15, 50] : [9, 50];
     const SCALE = 0.8;                       // everything a bit smaller: the page looks zoomed out
     const small = W < 760;
     // The first pictures start well clear of the name (and the tail of its g): a part of the name's size.
     const top = parseFloat(getComputedStyle(document.querySelector('.fit-name')).fontSize) * 0.35;
     const pad = small ? W * 0.03 : W * 0.07; // pictures stay this far from the sides
     const U = W - 2 * pad;                   // the width the pictures use
-    const gapX = Math.max(70, W * 0.06);     // room between neighbours (for the path)
-    const gapY = small ? 80 : 110;           // room between rows (for the path)
+    const phone = W < 440;
+    const gapX = phone ? 34 : Math.max(70, W * 0.06);   // room between neighbours (for the path; on a phone less, so two fit side by side more often)
+    const gapY = phone ? 56 : small ? 80 : 110;   // room between rows (for the path)
 
     // 1. Measure every frame. Size sets the side of a square; other proportions get the same
     //    area (a 16:9 frame is wider and lower than the square, a 9:16 one narrower and taller).
@@ -887,11 +1018,12 @@ function layoutHome() {
     });
 
     const bottom = Math.max(...boxes.map(b => b.y + b.h));
-    const height = bottom + 140;             // room for the "Born" splash at the bottom
+    const height = bottom + 90;              // room for the path to curve away under the oldest picture
     container.style.height = height + 'px';
 
-    // 4. One continuous path: from "Born" through the middle of every picture (behind them) up to
-    //    the top, where it runs off the screen. Across a row it curves sideways, between rows it swings down.
+    // 4. One continuous path: it comes in from the side of the screen at the bottom, runs through the middle
+    //    of every picture (behind them) up to the top, where it runs off the screen again. Across a row it
+    //    curves sideways, between rows it swings down.
     const centre = b => ({ x: b.x + b.w / 2, y: b.y + b.ph / 2 });
     const vertical = (a, b) => {
         const k = (a.y - b.y) * 0.95;
@@ -904,26 +1036,27 @@ function layoutHome() {
     };
 
     const oldest = boxes[boxes.length - 1];
-    const start = { x: centre(oldest).x, y: oldest.y + oldest.h + 70 };   // the middle of the "Born" splash
-    // The newest end: the path carries on past the newest picture and runs off the side of the screen, high up
-    // (towards today, without a label).
-    const newest = centre(boxes[0]);
+    // Both ends run off the side of the screen: low down at the oldest picture, high up past the newest
+    // (towards today). Each on the side its picture is nearest to.
     const pageLeft = container.getBoundingClientRect().left;
-    const offLeft = newest.x < W / 2;
-    const end = { x: offLeft ? -pageLeft - 80 : W + (document.documentElement.clientWidth - pageLeft - W) + 80, y: 20 };
-    let d = `M ${start.x} ${start.y} L ${centre(oldest).x} ${centre(oldest).y} `;
+    const offScreen = (x, y) => ({ x: x < W / 2 ? -pageLeft - 80 : W + (document.documentElement.clientWidth - pageLeft - W) + 80, y });
+    const start = offScreen(centre(oldest).x, bottom + 40);
+    const newest = centre(boxes[0]);
+    const end = offScreen(newest.x, 20);
+    let d = `M ${start.x} ${start.y} ` + sideways(start, centre(oldest)) + ' ';
     for (let i = boxes.length - 1; i > 0; i--) {
         const A = centre(boxes[i]), B = centre(boxes[i - 1]);   // older -> newer
         d += (boxes[i].row === boxes[i - 1].row ? sideways(A, B) : vertical(A, B)) + ' ';
     }
     d += sideways(newest, end);
     drawPath(container.querySelector('.home-path'), W, height, d, boxes, centre);
-
-    const startLabel = container.querySelector('.path-start');
-    startLabel.style.left = start.x + 'px';
-    startLabel.style.top = start.y + 'px';
 }
 
+// Safari (on a Mac, and every browser on an iPhone or iPad) ignores a CSS blur on a line inside a drawing and
+// shows it hard and white; there the line gets the drawing's own blur instead (slower, so only there).
+const WEBKIT_ONLY = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (/AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|CriOS|Edg|OPR|Android/.test(navigator.userAgent));
+let pathBlurs = 0;
 // Draws a path (as if by hand) into an svg of the given size.
 function drawPath(svg, width, height, d, boxes, centre) {
     svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
@@ -932,6 +1065,18 @@ function drawPath(svg, width, height, d, boxes, centre) {
     path.setAttribute('d', d);
     svg.replaceChildren(path);
     path.setAttribute('d', handDrawn(path, boxes, centre));
+    if (WEBKIT_ONLY) {
+        const id = 'path-soft-' + (++pathBlurs);
+        const filter = document.createElementNS(SVG_NS, 'filter');
+        filter.setAttribute('id', id);
+        ['x', 'y'].forEach(a => filter.setAttribute(a, '-10%'));
+        ['width', 'height'].forEach(a => filter.setAttribute(a, '120%'));
+        const blur = document.createElementNS(SVG_NS, 'feGaussianBlur');
+        blur.setAttribute('stdDeviation', '12');
+        filter.append(blur);
+        svg.prepend(filter);
+        path.style.filter = `url(#${id})`;   // (in place of the CSS blur, style.css)
+    }
 }
 
 // Re-draw the trail when the page width changes, the home page becomes visible, or fonts load.
@@ -1071,8 +1216,10 @@ const fitName = () => {
     copy.style.setProperty('--name-right', Math.max(0, inkRight).toFixed(1) + 'px');
 };
 new ResizeObserver(fitName).observe(document.querySelector('.fit-name'));
-if (document.fonts) document.fonts.ready.then(fitName);
 fitName();
+// Once the fonts are there: the name sized in its own font, then shown (index.html / style.css: .fonts-wait).
+const fontsShown = () => { fitName(); requestAnimationFrame(() => document.documentElement.classList.remove('fonts-wait')); };
+if (document.fonts) document.fonts.ready.then(fontsShown); else fontsShown();
 
 // Once the big name has scrolled up out of sight (home page), it stands small at the top instead of
 // Home, Shop, Info and Contact (style.css .bar-name). Clicking it goes back up.
@@ -1083,9 +1230,9 @@ function updateBarName() {
     const onHome = document.getElementById('home').classList.contains('active');
     // Only once the big name is gone completely, the tail of the g too (the bottom of its box), behind the header.
     const gone = name.getBoundingClientRect().bottom <= document.getElementById('top-bar').getBoundingClientRect().bottom;
-    // (on the material pages the name always stands at the top, in place of Home, Shop, Info and Contact)
-    const onMaterial = document.getElementById('category').classList.contains('active');
-    document.body.classList.toggle('name-in-bar', (onHome && gone) || onMaterial);
+    // (on the material and project pages the name always stands at the top, in place of Home, Shop, Info and Contact)
+    const always = ['category', 'project'].some(id => document.getElementById(id).classList.contains('active'));
+    document.body.classList.toggle('name-in-bar', (onHome && gone) || always);
     if (!onHome || !gone) document.body.classList.remove('big-fade');   // (the big name is always back when it can be seen)
 }
 window.addEventListener('scroll', updateBarName, { passive: true });
@@ -1115,8 +1262,8 @@ document.querySelectorAll('.bar-name, .brand').forEach(link => link.addEventList
     glideTo(0);
 }));
 
-// ---- Home: first only the name, filling the screen. One scroll down glides straight to the path,
-// one scroll up from the top of the path glides back to the name: never anything in between. ----
+// ---- Home: first only the name, filling the screen; the path starts right under it. Scrolling is always free.
+// Only the little arrow (down to the path) and the name or logo (back up) glide by themselves. ----
 const homePage = document.getElementById('home');
 const homeCopy = homePage.querySelector('.home-copy');
 const headerBar = document.getElementById('top-bar');
@@ -1126,51 +1273,37 @@ window.addEventListener('resize', setBarHeight);
 const isHome = () => homePage.classList.contains('active');
 // (where the path starts: the opening screen has gone up behind the header)
 const pathTop = () => Math.round(homeCopy.getBoundingClientRect().bottom + window.scrollY - headerBar.offsetHeight);
-let gliding = false, glideEnd = 0, glideDir = 0, glideRun = 0;
-let lastDir = 1, lastY = window.scrollY;   // (which way the page was last moved by hand: 1 down, -1 up)
-let byHand = false;   // (a glide taken over: scrolling in between is free until it rests)
+let gliding = false, glideRun = 0;
 function glideTo(y) {
+    const run = ++glideRun;
     if (reduceMotion) { window.scrollTo({ top: y, behavior: 'instant' }); return; }
-    const from = window.scrollY, dist = y - from, t0 = performance.now(), duration = 950, run = ++glideRun;
+    const from = window.scrollY, dist = y - from, t0 = performance.now(), duration = 950;
     gliding = true;
-    byHand = false;
-    glideDir = lastDir = Math.sign(dist) || lastDir;
     const step = now => {
-        if (run !== glideRun) return;   // (taken over)
+        if (run !== glideRun) return;   // (stopped, or a newer glide)
         const k = Math.max(0, Math.min(1, (now - t0) / duration));
         const ease = 1 - Math.pow(1 - k, 3);   // (gets going straight away, settles softly)
         window.scrollTo({ top: from + dist * ease, behavior: 'instant' });
-        lastY = window.scrollY;
         if (k < 1) requestAnimationFrame(step);
-        else { gliding = false; glideEnd = performance.now(); if (nameFlight) nameFlight.done(); }
+        else { gliding = false; if (nameFlight) nameFlight.done(); }
     };
     requestAnimationFrame(step);
 }
-// Scrolling against a glide stops it: from there on the scrolling is by hand.
+// Scrolling yourself stops a glide, right where it is.
 function stopGlide() {
+    if (!gliding) return;
     glideRun++;
     gliding = false;
-    byHand = true;
-    lastY = window.scrollY;   // (from here on, which way the page goes is measured from here)
     if (nameFlight) { clearTimeout(nameFlight.timer); nameFlight.done(); }
 }
-// dir 1 = down, -1 = up. Returns true when it took over the scroll.
-function snapHome(dir) {
-    if (!isHome()) return false;
-    const p = pathTop(), y = window.scrollY;
-    if (gliding) {
-        if (dir === glideDir) return true;   // (the same way: the rest of the swipe is swallowed)
-        stopGlide();                         // (the other way: you take over)
-        lastDir = dir;
-        return false;
-    }
-    if (byHand && y > 0 && y < p) { lastDir = dir; return false; }   // (in between, by hand: free)
-    // (a moment after a glide, the left-over swipe of a trackpad is swallowed)
-    if (performance.now() - glideEnd < 650 && y <= p + 2) return true;
-    if (dir > 0 && y < p - 2) { morphName(true); glideTo(p); return true; }
-    if (dir < 0 && y <= p + 2 && y > 0) { morphName(false); glideTo(0); return true; }
-    return false;
-}
+window.addEventListener('wheel', stopGlide, { passive: true });
+window.addEventListener('touchmove', stopGlide, { passive: true });
+window.addEventListener('keydown', e => {
+    if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(e.key)) stopGlide();
+});
+window.addEventListener('mousedown', e => {
+    if (e.clientX >= document.documentElement.clientWidth) stopGlide();   // (a press on the scroll bar)
+});
 // The name goes into the top bar with a fade, as soon as the glide starts (not after it): the big
 // name fades out quickly, and just after that the small one fades in. On the way up it goes the
 // other way round. (glideTo calls nameFlight.done at the end.)
@@ -1196,55 +1329,6 @@ function morphName(toBar) {
         }
     };
 }
-window.addEventListener('wheel', e => {
-    if (e.ctrlKey || !e.deltaY) return;   // (zooming)
-    if (snapHome(Math.sign(e.deltaY))) e.preventDefault();
-}, { passive: false });
-window.addEventListener('keydown', e => {
-    if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return;
-    const dir = { ArrowDown: 1, PageDown: 1, ' ': e.shiftKey ? -1 : 1, ArrowUp: -1, PageUp: -1 }[e.key];
-    if (dir && snapHome(dir)) e.preventDefault();
-});
-let touchY = null;
-window.addEventListener('touchstart', e => { touchY = e.touches[0].clientY; }, { passive: true });
-window.addEventListener('touchmove', e => {
-    if (touchY === null || !isHome()) return;
-    const dy = touchY - e.touches[0].clientY;   // (more than 0: the finger goes up, the page down)
-    const p = pathTop(), y = window.scrollY;
-    if (dy < 0 && y <= 0) return;   // (pulling down at the very top: the phone's own refresh)
-    if (!(gliding || y < p - 2 || (dy < 0 && y <= p + 2))) return;   // (inside the path: scroll as usual)
-    if (Math.abs(dy) < 10) { if (!byHand) e.preventDefault(); return; }
-    if (snapHome(Math.sign(dy))) { e.preventDefault(); touchY = e.touches[0].clientY; }   // (else: by hand)
-}, { passive: false });
-// Doing nothing while in between (after taking over a glide, or letting go of the scroll bar half way):
-// the page goes on by itself, the way it was last moved. Never while the scroll bar is still held.
-let settleTimer = 0, barHeld = false;
-function settleHome() {
-    if (!isHome() || gliding || barHeld) return;
-    const p = pathTop(), y = window.scrollY;
-    if (y <= 1 || y >= p - 1) { byHand = false; return; }
-    const down = lastDir > 0;
-    morphName(down);
-    glideTo(down ? p : 0);
-}
-const settleSoon = ms => { clearTimeout(settleTimer); settleTimer = setTimeout(settleHome, ms); };
-window.addEventListener('scroll', () => {
-    const y = window.scrollY;
-    if (!gliding && y !== lastY) lastDir = Math.sign(y - lastY);
-    lastY = y;
-    if (!gliding) settleSoon(450);   // (still scrolling: wait)
-}, { passive: true });
-window.addEventListener('mousedown', e => {
-    // (a press beside the page itself: on the scroll bar)
-    if (e.clientX >= document.documentElement.clientWidth || e.clientX < 0) barHeld = true;
-});
-const letGoOfBar = () => {
-    if (!barHeld) return;
-    barHeld = false;
-    settleSoon(150);
-};
-window.addEventListener('mouseup', letGoOfBar);
-window.addEventListener('mousemove', e => { if (!e.buttons) letGoOfBar(); });   // (in case the let-go was missed)
 homeCopy.querySelector('.home-arrow').addEventListener('click', () => { morphName(true); glideTo(pathTop()); });
 
 // ---- Sticky header: the big name on the home page dissolves softly into it while scrolling ----
@@ -1286,17 +1370,109 @@ updateHeaderName();
 function renderGrid() {
     const grid = document.getElementById('project-grid');
     grid.innerHTML = '';
-    // Material pages: the most important (biggest on the home page) first, then newest.
-    [...projects].sort((a, b) => b.size - a.size || (b.date ?? -Infinity) - (a.date ?? -Infinity))
+    // (The order on each material page is set in renderCategory.)
+    [...projects].sort((a, b) => (b.date ?? -Infinity) - (a.date ?? -Infinity))
         .forEach(project => grid.append(createCard(project, 'project')));
 }
 
+// The main picture at the top of a project page: a small play button (only when the project has a hover
+// clip or hover pictures). Pressed, the picture blurs and the clip or slideshow plays on top of it, as high as
+// the picture (style.css: .top-play). Pressed again: the picture as before.
+let topPlayStop = null;
+const TOP_PLAY_MS = 1800;     // the blur animation (style.css: .top-play-stage, 500ms wait + 1300ms)
+function addTopPlay(figure, project) {
+    if (topPlayStop) topPlayStop();
+    const pictures = project.swap ? [project.cover, ...project.swap].filter(Boolean) : [];
+    if (!project.playButton || (!project.hoverClip && pictures.length < 2)) return;   // (switched off in the Site Editor, or nothing to play)
+    const order = pictures.map((p, i) => i);
+    if (project.reverse && pictures.length > 2) order.push(...order.slice(1, -1).reverse());
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'top-play';
+    const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>';
+    const PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>';
+    const RING = '<svg class="top-play-ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/></svg>';
+    const setIcon = icon => { button.innerHTML = icon + RING; };
+    setIcon(PLAY);
+    button.setAttribute('aria-label', 'Play');
+    figure.append(button);
+    let stage = null, timer = 0;
+    const stop = () => {
+        clearInterval(timer);
+        button.classList.remove('is-loading', 'is-waiting', 'is-progress');
+        figure.classList.remove('is-playing');
+        setIcon(PLAY);
+        button.setAttribute('aria-label', 'Play');
+        const old = stage;
+        stage = null;
+        if (old) setTimeout(() => old.remove(), 1200);   // (after it has blurred away)
+        topPlayStop = null;
+    };
+    const start = () => {
+        stage = document.createElement('div');
+        stage.className = 'top-play-stage';
+        // It only starts moving once the blur animation is over (and the clip has loaded): meanwhile a ring
+        // fills around the button (style.css: .is-loading).
+        const mine = stage;
+        let animated = false, loaded = !project.hoverClip, begin = () => {};
+        const tryBegin = () => {
+            if (stage !== mine || !animated || !loaded) return;
+            button.classList.remove('is-loading', 'is-waiting');
+            begin();
+            // While it plays: the ring around the button fills with how far the clip (or one round of the
+            // slideshow) is, and starts again with every loop (style.css: .is-progress).
+            const t0 = performance.now(), video = mine.querySelector('video'), round = order.length * SLIDE_MS;
+            button.classList.add('is-progress');
+            const tick = () => {
+                if (stage !== mine) return;
+                const p = video ? (video.duration ? video.currentTime / video.duration : 0) : ((performance.now() - t0) % round) / round;
+                button.style.setProperty('--p', p.toFixed(4));
+                requestAnimationFrame(tick);
+            };
+            tick();
+        };
+        button.classList.add('is-loading');
+        setTimeout(() => { animated = true; if (!loaded) button.classList.add('is-waiting'); tryBegin(); }, TOP_PLAY_MS);
+        if (project.hoverClip) {
+            const video = document.createElement('video');
+            Object.assign(video, { muted: true, loop: true, playsInline: true, preload: 'auto', src: project.hoverClip });
+            video.setAttribute('aria-hidden', 'true');
+            stage.append(video);
+            const ready = () => { loaded = true; tryBegin(); };
+            if (video.readyState >= 3) ready(); else video.addEventListener('canplay', ready, { once: true });
+            begin = () => video.play().catch(() => {});
+        } else {
+            const box = document.createElement('div');
+            box.className = 'top-play-slides';
+            const imgs = pictures.map(url => { const im = document.createElement('img'); im.src = url; im.alt = ''; box.append(im); return im; });
+            // (the slideshow in the proportion of its first picture, as high as the main picture)
+            const fit = () => { if (imgs[0].naturalWidth) box.style.aspectRatio = imgs[0].naturalWidth + ' / ' + imgs[0].naturalHeight; };
+            if (imgs[0].complete) fit(); else imgs[0].addEventListener('load', fit, { once: true });
+            stage.append(box);
+            let step = 0, layer = 1;
+            const show = () => { const im = imgs[order[step]]; im.style.zIndex = ++layer; im.classList.add('is-on');
+                setTimeout(() => imgs.forEach(o => { if (o !== im) o.classList.remove('is-on'); }), FADE_MS); };
+            show();
+            begin = () => { timer = setInterval(() => { step = (step + 1) % order.length; show(); }, SLIDE_MS); };
+        }
+        figure.append(stage);
+        requestAnimationFrame(() => requestAnimationFrame(() => figure.classList.add('is-playing')));   // (from blurred and unseen)
+        setIcon(PAUSE);
+        button.setAttribute('aria-label', 'Pause');
+        topPlayStop = stop;
+    };
+    button.addEventListener('click', () => (stage ? stop() : start()));
+}
+
 function renderDetail(project) {
+    if (topPlayStop) topPlayStop();
     setColor(document.getElementById('project'), project.isEvent ? 'event' : project.categories[0]);
     document.getElementById('detail-title').textContent = project.name;
+    // (a letter hanging below the line: the description stands lower, style.css .has-tail)
+    document.getElementById('detail-title').classList.toggle('has-tail', /[gjpqyQ]/.test(project.name));
     requestAnimationFrame(fitDetailTitle);
     document.getElementById('detail-kind').textContent = project.kind;
-    document.getElementById('detail-intro').textContent = project.short;
+    PageLayout.richText(document.getElementById('detail-intro').replaceChildren() || document.getElementById('detail-intro'), project.short);
     document.title = `${project.name} — Levi Lingerak`;
 
     const text = document.getElementById('detail-text');
@@ -1308,8 +1484,9 @@ function renderDetail(project) {
         text.append(h);
     }
     if (project.detail) text.append(...toParagraphs(project.detail));
+    colourProjectLinks(document.getElementById('project'));   // (links in the description and story)
 
-    // A project: its picture at the top, right of the title, and the facts at the bottom of the page.
+    // A project: its picture at the top, left of the title, and the facts at the bottom of the page.
     // An event: no picture there, its facts at the top in the right half.
     const topPicture = document.getElementById('detail-top-picture');
     const topIndexes = project.isEvent ? [] : project.top.map(file => project.mediaFiles.indexOf(file));
@@ -1326,6 +1503,7 @@ function renderDetail(project) {
         if (img.complete) share(); else img.addEventListener('load', share, { once: true });
         topPicture.append(img);
     });
+    if (topIndexes.length) addTopPlay(topPicture, project);
     document.querySelector('#project .detail-top').classList.toggle('has-picture', topIndexes.length > 0);
     const facts = document.getElementById('detail-facts');
     (project.isEvent ? document.querySelector('#project .detail-top') : document.getElementById('detail-facts-end')).append(facts);
@@ -1355,7 +1533,8 @@ function renderDetail(project) {
     gallery.innerHTML = '';
     project.media.forEach((item, i) => {
         if (i === 0 && project.youtube && !item.isVideo) return;   // a film's thumbnail: the film itself is above
-        if (topIndexes.includes(i)) return;                              // already at the top, right of the title
+        if (topIndexes.includes(i)) return;                              // already at the top, left of the title
+        if (project.mediaFiles[i] in project.copies) return;             // a copy (e.g. for the hover slideshow)
         const figure = document.createElement('figure');
         if (item.isVideo) {
             const video = document.createElement('video');
@@ -1439,6 +1618,8 @@ function fitDetailTitle() {
         const size = parseFloat(getComputedStyle(title).fontSize);
         title.style.fontSize = (size * room / wide * 0.98).toFixed(1) + 'px';
     }
+    // (the room for a hanging tail, from the name's real size: style.css #detail-title.has-tail)
+    title.parentElement.style.setProperty('--title-size', getComputedStyle(title).fontSize);
     PageLayout.alignFacts(title, document.getElementById('detail-facts'));
     PageLayout.alignPicture(title, document.getElementById('detail-top-picture'));
 }
@@ -1452,25 +1633,31 @@ function showDefaultPage(show) {
     document.getElementById('detail-gallery').hidden = !show;
     document.getElementById('detail-custom').hidden = show;
 }
-async function showDesignedPage(project) {
-    if (project.layout === undefined) {          // not looked for yet
+// A project's design, fetched once (everyone who asks waits for the same file); project.layout: null without one.
+function loadLayout(project) {
+    if (!project.layoutLoading) project.layoutLoading = (async () => {
         project.layout = null;
         try {
             const response = await fetch(encodeURI(`Projects/${project.folder}/layout.json`), { cache: 'no-cache' });
             if (response.ok) project.layout = await response.json();
         } catch (e) { /* no designed page: the automatic one stays */ }
-    }
+    })();
+    return project.layoutLoading;
+}
+async function showDesignedPage(project) {
+    await loadLayout(project);
     const current = decodeURIComponent(location.hash.slice(1)) === 'project/' + project.folder;
     if (!current) return;                        // the visitor already went elsewhere
+
     if (!project.layout || !(project.layout.bands || []).length) { showDefaultPage(true); return; }
     const captions = Object.fromEntries(project.media.map((m, i) => [project.mediaFiles[i], m.caption]));
+    PageLayout.upgrade(project.layout, project.detail, project.storyTitle);    // (an older design: in today's form)
     PageLayout.render(document.getElementById('detail-custom'), project.layout, {
         name: project.name,
-        story: project.detail,
-        storyTitle: project.storyTitle,
         photoUrl: file => project.mediaFiles.includes(file) ? mediaUrl(project.folder, file) : '',
         caption: file => captions[file] || ''
     });
+    colourProjectLinks(document.getElementById('detail-custom'));
     showDefaultPage(false);
 }
 
@@ -1490,6 +1677,7 @@ async function loadMaterials() {
         const category = categoryById[m.id];
         if (!category) return;
         category.description = String(m.description || '').trim();
+        category.order = Array.isArray(m.order) ? m.order : [];   // (the order of its page, from the Site Editor)
         if (/^#[0-9a-f]{6}$/i.test(m.color || '') && m.color.toLowerCase() !== category.color.toLowerCase()) {
             category.color = m.color;
             category.ink = m.color;                                       // the lettering in exactly this colour
@@ -1571,6 +1759,7 @@ const blobEls = Object.fromEntries([...document.querySelectorAll('.blob')]
     .map(el => [(el.className.match(/blob-(\w+)/) || [])[1], el]).filter(([id]) => id));
 const BLOBS = Object.entries(blobEls).map(([id, el], i) => ({
     id, el, i, x: NaN, y: NaN, vx: 0, vy: 0,
+    k: 0, pace: 0,                // (out of sight on a project page: see sendBalls)
     seed: i * 1.7 + 0.4,
     period: parseFloat(getComputedStyle(el).getPropertyValue('--speed')) || 46     // seconds for one slow drift
 }));
@@ -1598,8 +1787,84 @@ function anchorOf(b) {
     if (giveWay && b === giveWay.blob) return giveWay;
     return homeSpot(b);
 }
+// Out of sight on a project page: every blob glides to a spot of its own just outside the screen, on the side it is
+// nearest to, and back again on the other pages. What is shown lies between its place in the simulation and that
+// outside spot: b.k = how much of the way out (0 = floating, 1 = outside), b.pace = how fast (more than 0: outwards).
+// ballsOut is all of them together: 0 = all floating, 1 = all out of sight and not drawn. While they leave the
+// simulation stands still and they keep their look, so the page changing (and going to its top) doesn't move or
+// change them.
+// Every blob has its own speed. Leaving: calm. Coming back: fast as long as it can't be seen, slowing down before
+// it comes into sight, and then slower and slower until it floats. (In hundredths of the screen's longest side
+// per second, so it looks the same on every screen.)
+const PACE_AWAY = 36, PACE_IN = 60;              // leaving; and the most when coming into sight
+const PACE_HIDDEN = 3;                           // out of sight: this many times its distance to the screen faster
+const PACE_SETTLE = 1.1;                         // in sight: this many times the way it still has to go, at most
+let ballsAway = false, ballsOut = 0;
+const setBallsOut = k => { ballsOut = k; BLOBS.forEach(b => { b.k = k; b.pace = 0; }); };
+const ballLayer = document.querySelector('.bg-blobs');
+const whitePage = () => openingProject || document.getElementById('project').classList.contains('active')
+    || (!projectsLoaded && window.location.hash.startsWith('#project/'));        // (opened straight on a project)
+function sendBalls(away) {
+    if (away !== ballsAway) {
+        if (ballsOut === 1) BLOBS.forEach(b => {       // (out of sight: they come back in towards a fresh place)
+            b.x = b.y = NaN; b.vx = b.vy = 0;
+            b.out = b.wrap = b.lane = b.seen = undefined;
+        });
+        else if (!away) BLOBS.forEach(b => {           // (still on their way: they turn round where they are; the
+            b.wrap = b.seen = undefined;               // scrolling done meanwhile doesn't count)
+            b.vx = b.vy = 0;
+        });
+        ballsAway = away;
+    }
+    if (reduceMotion || BG_MODE === 'projects') setBallsOut(away ? 1 : 0);
+    hideBalls();
+}
+const hideBalls = () => ballLayer.classList.toggle('is-gone', ballsAway && ballsOut === 1);
+function moveBalls(seconds) {                          // (each frame, after the simulation)
+    const to = ballsAway ? 1 : 0;
+    if (ballsOut === to) return;
+    for (let left = seconds; left > 0; left -= 1 / 60) BLOBS.forEach(b => moveBall(b, Math.min(1 / 60, left)));
+    ballsOut = BLOBS.every(b => b.k === to) ? to : Math.min(0.999, Math.max(0.001, BLOBS.reduce((s, b) => s + b.k, 0) / BLOBS.length));
+}
+function moveBall(b, dt) {
+    const to = ballsAway ? 1 : 0, v = vmax();
+    if (b.k === to) { b.pace = 0; if (!to) b.out = undefined; return; }
+    b.out = b.out || outsideSpot(b);
+    const dx = b.out.x - b.x, dy = b.out.y - b.y, way = Math.hypot(dx, dy);
+    if (way < 1) { b.k = to; return; }
+    // How far it is from coming into sight (0 or less: it can be seen).
+    const W = window.innerWidth, H = window.innerHeight;
+    const size = Math.max(b.w, b.h) / 2 * (b === featured ? 1.25 : 1) + 100;       // (with its soft edge)
+    const hidden = Math.max(Math.abs(b.x + dx * b.k - W / 2) - W / 2, Math.abs(b.y + dy * b.k - H / 2) - H / 2) - size;
+    const extra = Math.max(0, hidden) * PACE_HIDDEN;
+    const want = ballsAway ? PACE_AWAY * v + extra
+        : -Math.min(PACE_IN * v + extra, PACE_SETTLE * way * b.k + 8 + extra);
+    // Towards that speed, softly: leaving gets going slowly, and so does turning round while it can be seen.
+    const soft = ballsAway ? 0.8 : hidden > 0 ? 0.08 : 0.2;
+    let change = (want - b.pace) * Math.min(1, dt / soft);
+    if (!ballsAway && hidden <= 0) change = Math.max(change, -80 * v * dt);
+    b.pace += change;
+    b.k = Math.min(1, Math.max(0, b.k + b.pace * dt / way));
+}
+// From the middle of the screen through the blob, to where nothing of it can be seen any more. The room is for the
+// biggest it can be, the blob behind a material's name (46 x 40vmax), whichever way it is turned: half its diagonal
+// (30.5vmax) and its soft edge (3 x 70px), both grown by its scale (1.25) and swell (1.12): style.css.
+function outsideSpot(b) {
+    const W = window.innerWidth, H = window.innerHeight, room = (30.5 * vmax() + 210) * 1.4;
+    let dx = b.x - W / 2, dy = b.y - H / 2;
+    if (Math.hypot(dx, dy) < 20) { dx = Math.cos(b.seed * 2.4); dy = Math.sin(b.seed * 2.4); }
+    const far = Math.min((W / 2 + room) / Math.max(0.001, Math.abs(dx)), (H / 2 + room) / Math.max(0.001, Math.abs(dy)));
+    return far > 1 ? { x: W / 2 + dx * far, y: H / 2 + dy * far } : { x: b.x, y: b.y };    // (outside already: it stays)
+}
+
 function arrangeBlobs(materialId) {
+    sendBalls(whitePage());
     if (BG_MODE === 'projects') { revealing = false; revealName(); arrangeBalls(); return; }
+    if (ballsAway) {                             // (leaving or gone: they stay as they are until they come back)
+        revealing = false;
+        revealName();
+        return;
+    }
     homes.clear();                               // (the window may have changed size)
     BLOBS.forEach(b => b.el.classList.remove('is-feature'));
     featured = featureSpot = giveWay = null;
@@ -1612,6 +1877,7 @@ function arrangeBlobs(materialId) {
         const pad = getComputedStyle(document.getElementById('category-title'));
         const top = r.top + parseFloat(pad.paddingTop), bottom = r.bottom - parseFloat(pad.paddingBottom);
         featureSpot = { x: r.left + r.width / 2, y: (top + bottom) / 2 + window.scrollY };
+        if (ballsOut === 1) { b.x = featureSpot.x; b.y = featureSpot.y; }    // (from outside straight to the name)
         b.el.style.setProperty('--fc', (categoryById[b.id] || {}).color || '');   // the material's own colour
         b.el.classList.add('is-feature');
         // The blob whose home is nearest to the name (if it is close) takes this one's home instead.
@@ -1640,16 +1906,24 @@ function revealName() {
     if (Number.isNaN(b.x)) { const h = homeSpot(b); b.x = h.x; b.y = h.y; }      // (not placed yet: from its home)
     const r = title.getBoundingClientRect();
     if (!r.width) return;
-    const settled = Math.hypot(b.x - featureSpot.x, b.y - featureSpot.y) < 40 && Math.hypot(b.vx, b.vy) < 25;   // (it keeps a tiny drift)
+    const at = Number.isFinite(b.shownX) ? { x: b.shownX, y: b.shownY } : b;       // (where it is seen)
+    const settled = Math.hypot(at.x - featureSpot.x, at.y - featureSpot.y) < 40 && Math.hypot(b.vx, b.vy) < 25;   // (it keeps a tiny drift)
     if (settled) { revealing = false; clear(); return; }
     const radius = ((b.w || b.el.offsetWidth) + (b.h || b.el.offsetHeight)) / 4;   // about the blob's size
-    const mask = `radial-gradient(circle ${radius.toFixed(0)}px at ${(b.x - r.left).toFixed(0)}px ${(b.y - r.top).toFixed(0)}px, #000 45%, transparent 100%)`;
+    const mask = `radial-gradient(circle ${radius.toFixed(0)}px at ${(at.x - r.left).toFixed(0)}px ${(at.y - r.top).toFixed(0)}px, #000 45%, transparent 100%)`;
     title.style.maskImage = title.style.webkitMaskImage = mask;
 }
 // Its size: measured once per frame (it changes when it grows behind a material's name).
 const measureBlob = b => { b.w = b.el.offsetWidth; b.h = b.el.offsetHeight; };
 const placeBlob = b => {
-    b.el.style.translate = `${(b.x - b.w / 2).toFixed(1)}px ${(b.y - b.h / 2).toFixed(1)}px`;
+    b.shownX = b.x;
+    b.shownY = b.y;
+    if (b.k > 0) {                       // (on its way out of sight or back)
+        b.out = b.out || outsideSpot(b);
+        b.shownX += (b.out.x - b.x) * b.k;
+        b.shownY += (b.out.y - b.y) * b.k;
+    }
+    b.el.style.translate = `${(b.shownX - b.w / 2).toFixed(1)}px ${(b.shownY - b.h / 2).toFixed(1)}px`;
 };
 function placeBlobs() {           // (no motion: straight to their spots)
     BLOBS.forEach(b => { const a = anchorOf(b); b.x = a.x; b.y = a.y; measureBlob(b); placeBlob(b); });
@@ -1661,22 +1935,26 @@ const currentMaterial = () => {
 window.addEventListener('resize', () => requestAnimationFrame(() => arrangeBlobs(currentMaterial())));
 if (document.fonts) document.fonts.ready.then(() => arrangeBlobs(currentMaterial()));   // (the name's size is known)
 document.querySelector('.bg-blobs').classList.add('is-live');   // (placed by this script from now on)
+if (whitePage()) { ballsAway = true; setBallsOut(1); hideBalls(); }    // (opened straight on a project: white from the start)
 if (reduceMotion) placeBlobs();
 else {
     let last = performance.now();
     const step = now => {
-        if (BG_MODE === 'projects') { last = now; requestAnimationFrame(step); return; }   // (the other background)
+        if (BG_MODE === 'projects' || (ballsAway && ballsOut === 1)) { last = now; requestAnimationFrame(step); return; }   // (the other background, or out of sight)
+        const passed = Math.min(0.1, (now - last) / 1000);     // (a slow screen: never skipped, just a bit slower)
         // In small steps, so a slow screen (few frames) still moves them at the same pace.
         let left = Math.min(0.5, (now - last) / 1000);
         BLOBS.forEach(measureBlob);
         const sizes = BLOBS.map(b => (b.w + b.h) / 4);
-        while (left > 0) {
+        while (left > 0 && !ballsAway) {
             const dt = Math.min(1 / 30, left);
             left -= dt;
             simulate(dt, (now - left * 1000) / 1000, sizes);
         }
         last = now;
+        moveBalls(passed);
         BLOBS.forEach(placeBlob);
+        hideBalls();                                       // (only once they have been placed outside)
         if (revealing) revealName();
         requestAnimationFrame(step);
     };
@@ -1688,9 +1966,12 @@ else {
             const a = anchorOf(b);
             let tx = a.x, ty = a.y;
             if (b !== featured) {
-                // Its own slow drift …
-                tx += Math.sin(t * 2 * Math.PI / b.period + b.seed) * 7 * v;
-                ty += Math.sin(t * 2 * Math.PI / (b.period * 1.3) + b.seed * 2) * 6 * v;
+                // Its own slow drift: wide and unhurried, two slow swings on top of each other so it never repeats
+                // the same way. (So the colour now and then passes behind the white path on the home page,
+                // which is invisible on white.)
+                const P = b.period * 1.6;
+                tx += (Math.sin(t * 2 * Math.PI / P + b.seed) * 12 + Math.sin(t * 2 * Math.PI / (P * 2.3) + b.seed * 3) * 8) * v;
+                ty += (Math.sin(t * 2 * Math.PI / (P * 1.3) + b.seed * 2) * 9 + Math.sin(t * 2 * Math.PI / (P * 2.9) + b.seed) * 6) * v;
                 // … and depth: it moves up with the scrolling, slower than the page (far ones slowest), like a layer
                 // further back. Once it has floated out at the top it comes back in at the bottom (and the other
                 // way round), out of sight, so the screen never runs empty.
@@ -1741,6 +2022,10 @@ else {
         }
         BLOBS.forEach(b => {
             b.vx += b.ax * dt; b.vy += b.ay * dt;
+            if (ballsOut > 0) {                     // (coming back: their own movement stays calm too, on top of the way back)
+                const calm = Math.min(1, 15 * v / (Math.hypot(b.vx, b.vy) || 1));
+                b.vx *= calm; b.vy *= calm;
+            }
             b.x += b.vx * dt; b.y += b.vy * dt;
         });
     };

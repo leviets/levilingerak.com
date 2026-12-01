@@ -1,0 +1,58 @@
+{
+  "version": 2,
+  "bands": [
+    {
+      "type": "split",
+      "left": [
+        {
+          "kind": "picture",
+          "col": 1,
+          "row": 1,
+          "w": 6,
+          "h": 85,
+          "ratio": 0.75,
+          "photo": "art-apparatus2.jpg"
+        }
+      ],
+      "right": [
+        {
+          "kind": "text",
+          "size": "m",
+          "col": 1,
+          "row": 1,
+          "w": 6,
+          "h": 85,
+          "title": "",
+          "text": "",
+          "entry": "main",
+          "own": 85
+        }
+      ]
+    },
+    {
+      "type": "split",
+      "left": [
+        {
+          "kind": "picture",
+          "col": 1,
+          "row": 1,
+          "w": 6,
+          "h": 85,
+          "ratio": 0.7502,
+          "photo": "art-apparatus3.jpg"
+        }
+      ],
+      "right": [
+        {
+          "kind": "picture",
+          "col": 1,
+          "row": 1,
+          "w": 6,
+          "h": 49,
+          "ratio": 1.3333333333333333,
+          "photo": "art-apparatus5.jpg"
+        }
+      ]
+    }
+  ]
+}

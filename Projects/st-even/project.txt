@@ -25,10 +25,14 @@ Date: 27-10-2026
 Short description: A candle holder made for the yearly candle holder auction at Kethelhuis. Combining previously learned techniques and gathered material experimentation in to a balancing candle holder.
 # One sentence, shown at the top of the project page.
 
-Story title:
+Story title: Candle Holder Auction 2026
 # Optional: a title above the story on the project page.
 
-Detailed description: Candle Holder Auction 2026 I assigned myself to create a candle holder for the 2026 candle holder auction. I made a balancing holder inspired by vintage scale mechanisms. The mechanism is put together by a hammered-in brass tube in between brass plating. The metal tubes are grinded in a circular motion to create a raw texture on the surface. The concrete is molded in a custom TPU mold with added red pigment in one of the two versions. One is sold at auction for a successful price. The other is kept for private use.
+Detailed description: For the Candle Holder Auction 2026 I made a balancing holder inspired by a vintage scale mechanisms. The mechanism is put together by a small hammered-in brass tube in between brass plating. The metal tubes are grinded while spinning to create a raw texture on the surface.
+The concrete is molded in a custom 3D printed mold.
+I made two versions; one for myself and one for the auction. For the kept one I added red pigment in the concrete and added a layer of resin over it as a fininsh.
+
+The white concrete version was sold at the auction for a successful price.
 # The story of the project: idea, process, what you learned.
 
 Materials: Brass, Steel, Concrete
@@ -79,7 +83,7 @@ Link:
 # ---------------- HOME PAGE ----------------
 Size: 70%
 # Size of the picture on the home page, from 20% to 100%.
-# 100% = half the page width on a computer, 20% = a twentieth (very small).
+# 100% = half the page width on a computer, 20% = about a tenth (small).
 
 # ---------------- PICTURE TEXTS ----------------
 # A short text per picture: what it shows. Used as the picture's description
@@ -90,3 +94,5 @@ Picture st-even4.jpg:
 Picture st-even8.jpg:
 Picture st-even5.jpg:
 Picture st-even7.jpg:
+Picture st-even2.jpg:
+Picture st-even6.jpg:

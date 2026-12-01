@@ -1,0 +1,97 @@
+{
+  "version": 2,
+  "bands": [
+    {
+      "type": "split",
+      "left": [
+        {
+          "kind": "picture",
+          "col": 1,
+          "row": 1,
+          "w": 6,
+          "h": 85,
+          "ratio": 0.75,
+          "photo": "nr-193-nr-202-6.jpg"
+        }
+      ],
+      "right": [
+        {
+          "kind": "text",
+          "size": "m",
+          "col": 1,
+          "row": 1,
+          "w": 6,
+          "h": 85,
+          "title": "Process",
+          "text": "I removed multiple layers of paint by stripping and grinding it away. While grinding I tried a few scratch finished and ended up with a random rough grid pattern. I broke the angle grinder, probably because it stayed on for hours at a time. This project removed my fear for the angle grinder with it now being one of my favorite tools! I also added custom shaped wooden planks with an emphasis on the round shapes of the ladder.\n\nI used leftover planks and came one plank short for the top and thus replaced it with a stainless steel circle.",
+          "entry": "main",
+          "own": 85
+        }
+      ]
+    },
+    {
+      "type": "split",
+      "left": [
+        {
+          "kind": "picture",
+          "col": 1,
+          "row": 1,
+          "w": 6,
+          "h": 49,
+          "ratio": 1.3333333333333333,
+          "photo": "nr-193-nr-202-11.jpg"
+        }
+      ],
+      "right": [
+        {
+          "kind": "picture",
+          "col": 1,
+          "row": 1,
+          "w": 6,
+          "h": 49,
+          "ratio": 1.3333333333333333,
+          "photo": "nr-193-nr-202-12.jpg"
+        }
+      ]
+    },
+    {
+      "type": "split",
+      "left": [
+        {
+          "kind": "picture",
+          "col": 1,
+          "row": 1,
+          "w": 6,
+          "h": 85,
+          "ratio": 0.75,
+          "photo": "nr-193-nr-202-7.jpg"
+        }
+      ],
+      "right": [
+        {
+          "kind": "picture",
+          "col": 1,
+          "row": 1,
+          "w": 6,
+          "h": 85,
+          "ratio": 0.75,
+          "photo": "nr-193-nr-202-1.jpg"
+        }
+      ]
+    },
+    {
+      "type": "full",
+      "blocks": [
+        {
+          "kind": "picture",
+          "col": 1,
+          "row": 1,
+          "w": 12,
+          "h": 74,
+          "ratio": 1.7777777777777777,
+          "photo": "nr-193-nr-202-16.jpg"
+        }
+      ]
+    }
+  ]
+}

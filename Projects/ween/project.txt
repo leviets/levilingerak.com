@@ -22,7 +22,7 @@ Categories: Textile
 Date: 10-01-2024
 # DD-MM-YYYY. Shown right under the picture. Newest projects come first.
 
-Short description:
+Short description: A pair of jeans made out of leftover scraps from other denim projects sewn on to twill tape and weft in a jean shape. In weight it consist of around 4 pairs of jeans and hundreds of meters of twill tape (Sewing Strips)
 # One sentence, shown at the top of the project page.
 
 Story title:
@@ -44,7 +44,7 @@ Techniques:
 Dimensions:
 # e.g. 40 x 30 x 25 cm
 
-Location:
+Location: Home
 # Where it was made, e.g. Eindhoven / name of school or workshop
 
 Made for:
@@ -53,13 +53,13 @@ Made for:
 Collaborators:
 # People who helped, e.g. Model: Name, Styling: Name
 
-Supervised by:
+Supervised by: -
 # Teacher, tutor or mentor who guided it
 
 Duration:
 # How long it took, e.g. 3 weeks or 40 hours
 
-Learnt:
+Learnt: Sewing, Patience
 # What you learnt from it
 
 Exhibited:
@@ -76,9 +76,9 @@ Link:
 # Optional web address, e.g. a shop page or article (start with https://)
 
 # ---------------- HOME PAGE ----------------
-Size: 60%
+Size: 56%
 # Size of the picture on the home page, from 20% to 100%.
-# 100% = half the page width on a computer, 20% = a twentieth (very small).
+# 100% = half the page width on a computer, 20% = about a tenth (small).
 
 # ---------------- PICTURE TEXTS ----------------
 # A short text per picture: what it shows. Used as the picture's description
@@ -87,3 +87,7 @@ Picture ween4.jpg:
 Picture ween5.jpg:
 Picture ween6.jpg:
 Picture ween7.jpg:
+Picture ween1.jpg:
+Picture ween2.jpg:
+Picture ween3.jpg:
+Picture ween8.jpg:

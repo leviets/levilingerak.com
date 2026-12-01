@@ -9,7 +9,7 @@
   src: url("Fonts/Levilingerak/Levilingerak.otf") format("opentype");
   font-weight: normal;
   font-style: normal;
-  font-display: swap;
+  font-display: block;   /* (no stand-in font first: index.html preloads them) */
 }
 
 @font-face {
@@ -17,7 +17,7 @@
   src: url("Fonts/Jost/Jost-VariableFont_wght.ttf") format("truetype");
   font-weight: 100 900;
   font-style: normal;
-  font-display: swap;
+  font-display: block;   /* (no stand-in font first: index.html preloads them) */
 }
 
 @font-face {
@@ -25,12 +25,13 @@
   src: url("Fonts/Jost/Jost-Italic-VariableFont_wght.ttf") format("truetype");
   font-weight: 100 900;
   font-style: italic;
-  font-display: swap;
+  font-display: block;   /* (no stand-in font first: index.html preloads them) */
 }
 
 /* ---- Colours and basics ---- */
 :root {
   --paper: #ffffff;
+  --project-text: clamp(1.1rem, 1.66vw, 1.45rem);   /* project pages: the short description and the texts (layout.css); it shrinks along with the page, so texts stay as high as the pictures beside them */
   --ink: #1f1813;
   --cognac: #b4602c;
   --denim: #2f5d93;
@@ -526,21 +527,7 @@ h1 {
   stroke-width: 34;
   stroke-linecap: round;
   stroke-linejoin: round;
-  filter: blur(12px);
-}
-
-/* "Born · 2002": a soft white splash right behind the text, at the start of the path. */
-.path-label {
-  position: absolute;
-  margin: 0;
-  padding: 1.6em 2.6em;
-  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.55) 45%, rgba(255, 255, 255, 0.3) 70%, rgba(255, 255, 255, 0) 100%);
-  transform: translate(-50%, -50%);
-  font-size: 0.68rem;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  white-space: nowrap;
-  color: var(--ink);
+  filter: blur(12px);   /* (Safari and iPhones: the drawing's own blur instead, script.js: drawPath) */
 }
 
 /* ---- Project cards: on the home page (.home-project) and the material pages (.project) ---- */
@@ -574,6 +561,8 @@ h1 {
 /* Hover: the picture zooms in a little and casts a shadow; nothing else moves. */
 .project:hover,
 .home-project:hover,
+.project.is-held,
+.home-project.is-held,
 .project:focus-visible,
 .home-project:focus-visible {
   transform: scale(1.03);
@@ -581,13 +570,17 @@ h1 {
 
 .project:hover .project-image,
 .home-project:hover .project-image,
+.project.is-held .project-image,
+.home-project.is-held .project-image,
 .project:focus-visible .project-image,
 .home-project:focus-visible .project-image {
   box-shadow: 0 22px 40px -12px rgba(31, 24, 19, 0.35);
 }
 
 .project:hover h3,
-.home-project:hover h3 {
+.home-project:hover h3,
+.project.is-held h3,
+.home-project.is-held h3 {
   color: var(--project-ink, var(--cognac));
 }
 
@@ -642,24 +635,29 @@ h1 {
 }
 
 .home-project .project-meta {
+  --title-fs: clamp(0.72rem, 9cqi, 1.35rem);
   padding-top: clamp(5px, 4cqi, 12px);
   gap: 2px 8px;
 }
 
 .home-project .project-meta h3 {
-  font-size: clamp(0.72rem, 9cqi, 1.35rem);
+  font-size: var(--title-fs);
   white-space: normal;
   line-height: 1.05;
 }
 
+/* The date's capitals start as high as the name's capital letters (measured on the two fonts:
+   in the name the capitals start 0.135 of its size above its box, in the date 0.37 of its size below). */
 .home-project .project-meta span {
-  font-size: clamp(0.5rem, 5cqi, 0.68rem);
+  font-size: 0.66rem;   /* (always the same size, however big the picture) */
+  align-self: flex-start;
+  margin-top: calc(var(--title-fs) * -0.135 - 0.368em);
 }
 
 /* On a computer the names never get smaller than this, so even the smallest card stays readable. */
 @media (min-width: 761px) {
-  .home-project .project-meta h3 {
-    font-size: clamp(1rem, 9cqi, 1.35rem);
+  .home-project .project-meta {
+    --title-fs: clamp(1rem, 9cqi, 1.35rem);
   }
 }
 
@@ -680,6 +678,8 @@ h1 {
 
 .home-project:hover .project-image :is(img, video, .project-media),
 .project:hover .project-image :is(img, video, .project-media),
+.home-project.is-held .project-image :is(img, video, .project-media),
+.project.is-held .project-image :is(img, video, .project-media),
 .home-project:focus-visible .project-image :is(img, video, .project-media),
 .project:focus-visible .project-image :is(img, video, .project-media) {
   -webkit-mask-size: calc(100% + 3.4 * var(--fade-px, 0px)) calc(100% + 3.4 * var(--fade-px, 0px));
@@ -746,24 +746,28 @@ h1 {
 }
 
 .project.no-page:hover,
-.home-project.no-page:hover {
+.home-project.no-page:hover,
+.no-page.is-held {
   transform: none;
 }
 
 .project.no-page:hover .project-image,
-.home-project.no-page:hover .project-image {
+.home-project.no-page:hover .project-image,
+.no-page.is-held .project-image {
   box-shadow: 0 22px 40px -12px rgba(31, 24, 19, 0);
 }
 
 .home-project.no-page:hover .project-image :is(img, .project-media),
-.project.no-page:hover .project-image :is(img, .project-media) {
+.project.no-page:hover .project-image :is(img, .project-media),
+.no-page.is-held .project-image :is(img, .project-media) {
   -webkit-mask-size: 100% 100%;
   mask-size: 100% 100%;
   clip-path: inset(calc(var(--fade-px, 0px) * 0.1));
 }
 
 .project.no-page:hover h3,
-.home-project.no-page:hover h3 {
+.home-project.no-page:hover h3,
+.no-page.is-held h3 {
   color: inherit;
 }
 
@@ -963,7 +967,8 @@ h1 {
 }
 
 /* ---- Project page ---- */
-/* The top: title + short description in the left half; the picture (projects) or all facts (events) in the right half. */
+/* The top. A project: the picture in the left half, the title and short description in the right half (the standard).
+   An event (and a project without a picture there): the title and description in the left half, an event's facts right. */
 .detail-heading {
   padding: 44px 0 36px;   /* starts just below the soft fade under the header */
 }
@@ -988,7 +993,8 @@ h1 {
 
 .detail-intro {
   margin: 18px 0 0;
-  font-size: clamp(1.1rem, 1.8vw, 1.45rem);
+  font-size: var(--project-text);
+  font-weight: 400;               /* (a little thicker than the texts below it, which are as big) */
   line-height: 1.4;
 }
 
@@ -1039,7 +1045,7 @@ h1 {
   display: contents;
 }
 
-/* A project: its picture at the top in the right half, the title and short description beside it. */
+/* A project: its picture at the top in the left half, the title and short description beside it. */
 .detail-top-picture {
   margin: 0;
 }
@@ -1053,7 +1059,7 @@ h1 {
 
 .detail-top-picture.is-pair {
   display: flex;
-  gap: 12px;
+  gap: 4.4%;                  /* (the picture gap: layout.css --lp-gap) */
   align-items: flex-start;
 }
 
@@ -1066,22 +1072,29 @@ h1 {
   margin-top: 0;
 }
 
-/* The title, what it is and the description in the left half, the picture in the right half
-   (on a phone: the picture first, above the title). */
-@media (min-width: 761px) {
+/* The picture in the left half, the title and the description in the right half
+   (on a phone: the title and description first, the picture under them). */
+@media (max-width: 760px) {
   .detail-top.has-picture .detail-top-picture {
-    order: 2;
+    order: 1;
   }
 
+  .detail-top.has-picture .detail-top-text {
+    padding-top: 10px;        /* (the title's capitals stand out above its box: some room from the header) */
+  }
+}
+
+@media (min-width: 761px) {
   /* The same gap as between the halves of the page below (layout.css .lp-split), so the picture is
      exactly as wide as a picture in a half. */
   .detail-top.has-picture {
-    column-gap: 1.2%;
+    column-gap: 2.1526%;   /* (the same gap as between the halves below: layout.css .lp-split, so the picture lines up) */
   }
 
-  /* The text keeps as much room from the picture as the page has from the left edge (.page margin). */
+  /* The title and description are as far from the picture as texts in the right half below it (layout.css
+     .lp-side-right). */
   .detail-top.has-picture .detail-top-text {
-    padding-right: calc(4vw - 0.012 * 92vw);   /* 4vw, less the gap between the halves (1.2% of the 92vw page) */
+    padding-left: 5%;
   }
 }
 
@@ -1119,27 +1132,35 @@ h1 {
   background: #000;
 }
 
-/* The automatic page: the story under the top in the left half, then the pictures. */
+/* The automatic page: the text under the top in the right half (texts always stand on the right: layout.js), in
+   line with the title, then the pictures. (On a phone: the full width, below.) */
 .detail-body {
   max-width: 50%;
   padding-bottom: 44px;
 }
 
+@media (min-width: 761px) {
+  .detail-body {
+    max-width: 46.5%;
+    margin-left: 53.5%;
+  }
+}
+
 /* The story's own title (optional), on a page without a design: like a medium title in a half. */
 .detail-story-title {
-  margin: 0 0 0.45em;
-  font-family: "Levilingerak", "Arial Black", sans-serif;
-  font-weight: normal;
-  font-size: clamp(2.2rem, 3.7vw, 3.6rem);
-  letter-spacing: -0.04em;
-  line-height: 0.9;
+  margin: 0 0 0.5em;
+  font-family: "Jost", "Avenir Next", "Segoe UI", Arial, sans-serif;   /* (as on a designed page: layout.css .lp-text h2) */
+  font-weight: 400;
+  font-size: clamp(1.4rem, 2.4vw, 2.4rem);
+  letter-spacing: -0.01em;
+  line-height: 1.1;
 }
 
 .detail-text p {
   max-width: 680px;
   margin: 0 0 1em;
-  font-size: clamp(1rem, 1.3vw, 1.2rem);
-  line-height: 1.55;
+  font-size: var(--project-text);
+  line-height: 1.5;
 }
 
 .detail-gallery {
@@ -1451,30 +1472,40 @@ footer {
   }
 }
 
-/* Narrow screens: logo and Instagram on the first row, the menu on the second. */
+/* Narrow screens: one row. The logo on the left, Instagram on the right, and Home, Shop, Info and Contact
+   in the middle between them (where the name comes once it has scrolled away on the home page). */
 @media (max-width: 640px) {
   .site-header {
-    height: auto;
-    flex-wrap: wrap;
-    row-gap: 4px;
-    padding-top: 14px;
+    height: 72px;
   }
 
-  .brand {
-    flex: 1 1 auto;
+  .brand img,
+  .instagram-button {
+    top: 4px;
   }
 
   .main-nav {
-    flex: 1 1 100%;
-    order: 3;
-    margin: 0;
-    justify-content: flex-start;
-    gap: 32px;
+    flex: 1 1 auto;
+    align-self: stretch;
     align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding-top: 8px;   /* (level with the middle of the logo, which sits a little low) */
+    gap: 16px;
   }
 
   .nav-link {
-    padding: 14px 0 12px;
+    padding: 6px 0 4px;
+  }
+
+  .bar-name-top {
+    top: calc(50% + 4px);
+    font-size: 1.6rem;
+  }
+
+  /* The material menu closer together, so the header doesn't take a quarter of the screen. */
+  .category-link {
+    padding: 8px 0 6px;
   }
 
   /* The material's text goes under its name. */
@@ -1522,11 +1553,11 @@ footer {
   }
 
   .main-nav {
-    gap: 12px;
+    gap: 13px;
   }
 
   .nav-link {
-    font-size: 0.65rem;
+    font-size: 0.7rem;
   }
 
   .instagram-button {
@@ -1548,9 +1579,10 @@ footer {
     display: block;
   }
 
-  .project-meta span {
+  .project-meta span,
+  .home-project .project-meta span {
     display: block;
-    margin-top: 4px;
+    margin-top: 3px;
   }
 
   .detail-heading h2 {
@@ -1562,8 +1594,27 @@ footer {
     gap: 16px;
   }
 
-  .footer-instagram {
-    display: none;
+  /* The footer: its lines under each other, in the middle (side by side they run into each other). */
+  footer {
+    height: auto;
+    flex-direction: column;
+    gap: 8px;
+    padding: 22px 0 26px;
+    text-align: center;
+  }
+
+  /* Big headings of two lines: a little more room between the lines, so the tails and tops don't touch. */
+  #info h2,
+  #shop .contact-page h2 {
+    line-height: 1;
+  }
+
+  #shop .contact-page h2 {
+    font-size: 3.3rem;
+  }
+
+  .home-project .project-meta h3 {
+    line-height: 1.15;
   }
 }
 
@@ -1690,4 +1741,282 @@ footer {
 .big-fade .fit-name {
   opacity: 0;
   transition-duration: 260ms;
+}
+
+/* Phones: holding a thumb on a picture plays it (script.js: .is-held), without the phone's own
+   "save picture" menu or text selection popping up. */
+.project,
+.home-project {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Project page: a small play button on the main picture (script.js: addTopPlay). Pressed, the picture blurs
+   and the hover clip or slideshow plays on top of it, exactly as high as the picture. */
+.detail-top-picture {
+  position: relative;
+}
+
+.detail-top-picture > img {
+  clip-path: inset(0);   /* (the blur stays inside the picture) */
+  transition: filter 1400ms ease;   /* (slowly; when stopping it sharpens again as the clip blurs away) */
+}
+
+.detail-top-picture.is-playing > img {
+  filter: blur(18px) brightness(1.04);
+}
+
+.top-play {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--ink);
+  box-shadow: 0 3px 10px rgba(31, 24, 19, 0.18);
+  cursor: pointer;
+  opacity: 0.85;
+  transition: opacity 200ms ease, transform 250ms cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+.top-play:hover,
+.top-play:focus-visible {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+.top-play svg {
+  width: 20px;
+  height: 20px;
+}
+
+.top-play-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  filter: blur(18px);
+  transition: opacity 900ms ease, filter 1100ms ease;
+  pointer-events: none;
+  /* Playing, the blurred picture is covered by plain studio white (the shared backdrop tone of the photos),
+     so a clip or slideshow of another shape sits on an even background. */
+  background: rgb(223, 221, 216);
+  clip-path: inset(0);
+}
+
+/* (it comes in while the picture is still blurring: blurred at first, then sharp) */
+.is-playing .top-play-stage {
+  opacity: 1;
+  filter: blur(0);
+  transition: opacity 1000ms ease 500ms, filter 1300ms ease 500ms;
+}
+
+.top-play-stage video {
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.top-play-slides {
+  position: relative;
+  height: 100%;
+  max-width: 100%;
+  aspect-ratio: 1;
+}
+
+.top-play-slides img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 600ms ease;
+}
+
+.top-play-slides img.is-on {
+  opacity: 1;
+}
+
+/* The clip or slideshow on the main picture: its left and right sides fade softly into the blurred picture
+   behind it. */
+.top-play-stage video,
+.top-play-slides {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+}
+
+/* A thin turning ring around the play button, only while the clip is still loading once the animation is over. */
+.top-play-ring {
+  position: absolute;
+  inset: -4px;
+  width: calc(100% + 8px) !important;
+  height: calc(100% + 8px) !important;
+  rotate: -90deg;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+.top-play-ring circle {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 151;
+  stroke-dashoffset: 151;
+}
+
+/* (only when the clip is still loading after the animation: a turning ring) */
+.top-play.is-waiting .top-play-ring {
+  opacity: 1;
+  animation: top-play-turn 900ms linear infinite;
+}
+
+.top-play.is-waiting .top-play-ring circle {
+  animation: none;
+  stroke-dashoffset: 110;
+}
+
+@keyframes top-play-turn {
+  to { rotate: 270deg; }
+}
+
+/* While the fonts load (index.html adds .fonts-wait, script.js takes it away once they are there and the name
+   has its size): the big name is hidden, then fades in, so it never jumps from one font or size to another. */
+.fit-name {
+  transition: opacity 450ms ease;
+}
+
+.fonts-wait .fit-name,
+.fonts-wait .bar-name {
+  opacity: 0;
+  transition: none;
+}
+
+/* While the clip or slideshow plays: the ring around the button fills with its progress (script.js sets --p). */
+.top-play.is-progress .top-play-ring {
+  opacity: 1;
+}
+
+.top-play.is-progress .top-play-ring circle {
+  stroke-dashoffset: calc(151 * (1 - var(--p, 0)));
+}
+
+/* A project name with a letter that hangs below the line (g, j, p, q, y): the description stands lower,
+   so the tail never comes close to it (script.js: .has-tail). */
+#detail-title.has-tail ~ .detail-intro {
+  margin-top: calc(18px + 0.24 * var(--title-size, 6rem));
+}
+
+/* A link to another project inside a text (*Name*[folder] in the Site Editor): underlined softly, in the
+   colour of this page. */
+.project-link {
+  color: var(--project-ink, inherit);   /* (the colour of the linked project's main category: script.js colourProjectLinks) */
+  text-decoration: underline;
+  text-decoration-color: var(--project-color, currentColor);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+  transition: color 200ms ease;
+}
+
+.project-link:hover,
+.project-link:focus-visible {
+  text-decoration-thickness: 3px;
+}
+
+/* The top of a project page: the short description keeps the same calm margin from the main picture as the
+   texts further down (layout.css), and a comfortable reading width. (The name can still use the full half.) */
+@media (min-width: 761px) {
+  .detail-top.has-picture .detail-intro {
+    padding-right: 9%;
+    max-width: 36em;
+    line-height: 1.5;
+  }
+}
+
+/* A designed page: it starts under the main picture at the same distance as the pictures have from each other
+   (layout.css: 2.1526% of the page width), so vertically and horizontally the spacing is the same. */
+.detail-heading:has(+ * .detail-custom:not([hidden])),
+#project:has(.detail-custom:not([hidden])) .detail-heading {
+  padding-bottom: 0;
+}
+
+#project .detail-custom {
+  margin-top: 2.1526%;
+}
+
+/* Project pages are white: the balls have moved out of sight (script.js: sendBalls), so they aren't drawn.
+   (The other background, "Ball behind": its balls fade away.) */
+.bg-blobs.is-gone:not(.mode-projects) {
+  visibility: hidden;
+}
+
+.bg-blobs.mode-projects {
+  transition: opacity 500ms ease;
+}
+
+.white-page .bg-blobs.mode-projects {
+  opacity: 0;
+}
+
+/* To and from a project page (script.js: changePage): what is on the page fades out, the page changes, and the
+   next one fades in. The header stays; the balls behind it move by themselves. */
+main,
+footer {
+  transition: opacity var(--page-fade, 500ms) ease-in-out;   /* (its duration: script.js) */
+}
+
+.page-faded :is(main, footer) {
+  opacity: 0;
+}
+
+/* On a phone a project page has more white space on both sides than the other pages, and everything with words
+   (the title and description here, the texts in layout.css) is a bit narrower than the pictures. */
+@media (max-width: 760px) {
+  :root {
+    --project-text: 1rem;
+    --text-inset: 1.6vw;
+  }
+
+  .page#project {
+    margin-left: 10vw;
+    margin-right: 10vw;
+  }
+
+  #project .detail-top-text,
+  #project .detail-body {
+    padding-left: var(--text-inset);
+    padding-right: var(--text-inset);
+  }
+
+  #project .detail-top .detail-intro {
+    padding-right: 0;
+  }
+}
+
+/* On a phone the page below starts as far from the main picture as pictures are from each other there (from the
+   description, on a page without a main picture: a bit more). */
+@media (max-width: 760px) {
+  #project .detail-custom {
+    margin-top: 28px;
+  }
+
+  #project .detail-heading:has(.has-picture) ~ .detail-custom {
+    margin-top: 4.4%;
+  }
 }

@@ -3,6 +3,7 @@
   "projects": [
     {
       "folder": "dion",
+      "ai": ["dion2.jpg"],
       "media": ["dion2.jpg", "dion1.jpg", "dion3.jpg", "dion4.jpg", "dion5.jpg", "dion6.jpg", "dion7.jpg", "dion8.jpg"],
       "hover": "dion-hover.mp4",
       "studio": {"exposure":15,"warmth":5,"tint":5,"colour":70},
@@ -10,12 +11,14 @@
     },
     {
       "folder": "monde",
+      "ai": ["monde6.jpg"],
       "media": ["monde6.jpg", "monde1.jpg", "monde2.jpg", "monde3.jpg", "monde4.jpg", "monde5.jpg"],
       "studio": {"exposure":0,"warmth":0,"tint":0,"colour":0},
       "frame": "1:1"
     },
     {
       "folder": "o-bag",
+      "ai": ["o-bag10.jpg", "o-bag11.jpg"],
       "top": "o-bag3.jpg",
       "media": ["o-bag10.jpg", "o-bag11.jpg", "o-bag3.jpg", "o-bag1.jpg", "o-bag2.jpg", "o-bag4.jpg", "o-bag5.jpg", "o-bag6.jpg", "o-bag7.jpg", "o-bag8.jpg", "o-bag9.jpg"],
       "swap": "o-bag11.jpg",
@@ -24,26 +27,33 @@
     },
     {
       "folder": "paro_tee",
+      "ai": ["paro_tee1.jpg"],
       "media": ["paro_tee1.jpg", "paro_tee2.jpg", "paro_tee3.jpg", "paro_tee4.jpg", "paro_tee5.jpg", "paro_tee6.jpg", "paro_tee7.jpg", "paro_tee8.jpg", "paro_tee9.jpg", "paro_tee10.jpg"],
       "frame": "1:1"
     },
     {
       "folder": "ween",
-      "media": ["ween4.jpg", "ween5.jpg", "ween6.jpg", "ween7.jpg"],
+      "top": ["ween4.jpg", "ween5.jpg"],
+      "finished": true,
+      "media": ["ween4.jpg", "ween5.jpg", "ween6.jpg", "ween7.jpg", "ween1.jpg", "ween2.jpg", "ween3.jpg", "ween8.jpg"],
       "swap": ["ween5.jpg", "ween6.jpg", "ween7.jpg"],
+      "looks": {"ween3.jpg":{"exposure":30,"colour":-30,"contrast":20,"plain":true,"from":"original","cut":{"x":0,"y":0.3286337209302326,"w":1,"h":0.5625,"ratio":1,"label":"Square"}},"ween8.jpg":{"exposure":30,"colour":-30,"contrast":20,"plain":true,"from":"original","cut":{"x":0.049612497728924426,"y":0.17340113617653072,"w":0.8728683116824129,"h":0.4909884253213572,"ratio":1,"label":"Square"}}},
+      "studio": {"exposure":0,"warmth":0,"tint":0,"colour":0},
       "frame": "3:4",
-      "top": ["ween4.jpg", "ween5.jpg"]
+      "copies": {"ween1.jpg":"ween7.jpg","ween2.jpg":"ween5.jpg"}
     },
     {
       "folder": "hayer",
+      "ai": ["hayer10.jpg"],
       "top": "hayer7.jpg",
-      "media": ["hayer10.jpg", "hayer1.jpg", "hayer9.jpg", "hayer7.jpg", "hayer8.jpg", "hayer11.jpg", "hayer12.jpg", "hayer13.jpg", "hayer14.jpg", "hayer15.jpg", "hayer16.jpg"],
       "looks": {"hayer10.jpg":{"studio":false,"exposure":35}},
+      "media": ["hayer10.jpg", "hayer1.jpg", "hayer9.jpg", "hayer7.jpg", "hayer8.jpg", "hayer11.jpg", "hayer12.jpg", "hayer13.jpg", "hayer14.jpg", "hayer15.jpg", "hayer16.jpg"],
       "studio": {"exposure":0,"warmth":0,"tint":0,"colour":0},
       "frame": "3:4"
     },
     {
       "folder": "tensegrity-table",
+      "ai": ["tensegrity-table8.jpg"],
       "top": "tensegrity-table9.jpg",
       "media": ["tensegrity-table8.jpg", "tensegrity-table9.jpg", "tensegrity-table10.jpg", "tensegrity-table11.jpg", "tensegrity-table12.jpg", "tensegrity-table13.jpg", "tensegrity-table14.jpg"],
       "hover": "tensegrity-table-hover.mp4",
@@ -52,15 +62,17 @@
     },
     {
       "folder": "sliding-suitcase",
+      "ai": ["sliding-suitcase6.jpg", "sliding-suitcase7.jpg", "sliding-suitcase8.jpg", "sliding-suitcase9.jpg", "sliding-suitcase10.jpg", "sliding-suitcase11.jpg", "sliding-suitcase12.jpg"],
       "reverse": true,
+      "top": "sliding-suitcase6.jpg",
       "media": ["sliding-suitcase6.jpg", "sliding-suitcase1.jpg", "sliding-suitcase2.jpg", "sliding-suitcase3.jpg", "sliding-suitcase4.jpg", "sliding-suitcase5.jpg", "sliding-suitcase7.jpg", "sliding-suitcase8.jpg", "sliding-suitcase9.jpg", "sliding-suitcase10.jpg", "sliding-suitcase11.jpg", "sliding-suitcase12.jpg"],
       "swap": ["sliding-suitcase7.jpg", "sliding-suitcase8.jpg", "sliding-suitcase9.jpg", "sliding-suitcase10.jpg", "sliding-suitcase11.jpg", "sliding-suitcase12.jpg"],
       "studio": {"exposure":0,"warmth":0,"tint":0,"colour":45},
-      "frame": "4:3",
-      "top": "sliding-suitcase6.jpg"
+      "frame": "4:3"
     },
     {
       "folder": "denim-tee",
+      "ai": ["denim-tee9.jpg"],
       "top": ["denim-tee5.jpg", "denim-tee6.jpg"],
       "media": ["denim-tee9.jpg", "denim-tee5.jpg", "denim-tee6.jpg", "denim-tee7.jpg", "denim-tee8.jpg", "denim-tee10.jpg", "denim-tee11.jpg", "denim-tee12.jpg", "denim-tee13.jpg", "denim-tee14.jpg"],
       "studio": {"exposure":0,"warmth":0,"tint":0,"colour":0},
@@ -68,42 +80,49 @@
     },
     {
       "folder": "folding-bike",
+      "ai": ["folding-bike6.jpg"],
       "top": "folding-bike6.jpg",
       "media": ["folding-bike6.jpg", "folding-bike7.jpg", "folding-bike8.jpg", "folding-bike9.jpg", "folding-bike10.jpg", "folding-bike11.jpg"],
       "frame": "4:3"
     },
     {
       "folder": "hand",
+      "ai": ["hand19.jpg"],
       "media": ["hand19.jpg", "hand9.jpg", "hand10.jpg", "hand12.jpg", "hand11.jpg", "hand15.jpg", "hand14.jpg", "hand13.jpg", "hand16.jpg", "hand18.jpg", "hand17.jpg", "hand2.jpg", "hand3.jpg", "hand4.jpg", "hand5.jpg", "hand6.jpg", "hand7.jpg", "hand8.jpg"],
       "frame": "1:1",
       "top": "hand9.jpg"
     },
     {
       "folder": "estoile",
-      "media": ["estoile4.jpg", "estoile3.jpg", "estoile5.jpg", "estoile1.jpg", "estoile2.jpg"],
+      "media": ["estoile6.jpg", "estoile3.jpg", "estoile5.jpg", "estoile1.jpg", "estoile2.jpg"],
+      "studio": {"exposure":40,"warmth":5,"tint":0,"colour":100,"contrast":25},
       "frame": "1:1"
     },
     {
       "folder": "metal-stool",
+      "ai": ["metal-stool4.jpg"],
+      "top": "metal-stool7.jpg",
       "media": ["metal-stool4.jpg", "metal-stool5.jpg", "metal-stool1.jpg", "metal-stool2.jpg", "metal-stool3.jpg", "metal-stool6.jpg", "metal-stool7.jpg", "metal-stool8.jpg", "metal-stool9.jpg", "metal-stool10.jpg", "metal-stool11.jpg", "metal-stool12.jpg", "metal-stool13.jpg", "metal-stool14.jpg"],
       "hover": "metal-stool-hover.mp4",
       "filmLook": {"exposure":0,"warmth":5,"tint":0,"colour":100},
       "studio": {"exposure":0,"warmth":0,"tint":0,"colour":0},
-      "frame": "1:1",
-      "top": "metal-stool7.jpg"
+      "frame": "1:1"
     },
     {
       "folder": "chandelier",
-      "media": ["chandelier1.jpg", "chandelier2.jpg", "chandelier3.jpg", "chandelier4.jpg", "chandelier5.jpg", "chandelier6.jpg"],
-      "wip": true,
-      "frame": "3:4",
-      "top": ["chandelier1.jpg", "chandelier2.jpg"]
+      "ai": ["chandelier7.jpg", "chandelier11.jpg"],
+      "top": ["chandelier1.jpg", "chandelier2.jpg"],
+      "media": ["chandelier7.jpg", "chandelier8.jpg", "chandelier1.jpg", "chandelier2.jpg", "chandelier3.jpg", "chandelier4.jpg", "chandelier5.jpg", "chandelier6.jpg", "chandelier9.jpg", "chandelier10.jpg", "chandelier11.jpg", "chandelier12.jpg", "chandelier13.jpg", "chandelier14.jpg", "chandelier15.jpg"],
+      "swap": "chandelier11.jpg",
+      "studio": {"exposure":-15,"warmth":0,"tint":0,"colour":0},
+      "frame": "1:1"
     },
     {
       "folder": "horse-mug",
+      "ai": ["horse-mug8.jpg"],
       "looks": {"horse-mug1.jpg":{"studio":false,"exposure":15,"colour":65}},
       "top": "horse-mug7.jpg",
-      "media": ["horse-mug7.jpg", "horse-mug8.jpg", "horse-mug1.jpg", "horse-mug2.jpg", "horse-mug3.jpg", "horse-mug4.jpg"],
+      "media": ["horse-mug8.jpg", "horse-mug7.jpg", "horse-mug1.jpg", "horse-mug2.jpg", "horse-mug3.jpg", "horse-mug4.jpg"],
       "studio": {"exposure":0,"warmth":0,"tint":0,"colour":50,"contrast":20},
       "frame": "4:3"
     },
@@ -117,11 +136,12 @@
     },
     {
       "folder": "coffee-machine",
+      "ai": ["coffee-machine7.jpg"],
+      "top": "coffee-machine6.jpg",
       "media": ["coffee-machine7.jpg", "coffee-machine8.jpg", "coffee-machine1.jpg", "coffee-machine2.jpg", "coffee-machine4.jpg", "coffee-machine5.jpg", "coffee-machine6.jpg"],
       "swap": ["coffee-machine1.jpg", "coffee-machine2.jpg"],
       "studio": {"exposure":-20,"warmth":0,"tint":0,"colour":0},
-      "frame": "3:4",
-      "top": "coffee-machine6.jpg"
+      "frame": "3:4"
     },
     {
       "folder": "drawings",
@@ -134,6 +154,7 @@
     },
     {
       "folder": "folded-vase",
+      "ai": ["folded-vase1.jpg"],
       "media": ["folded-vase1.jpg", "folded-vase6.jpg", "folded-vase8.jpg", "folded-vase7.jpg", "folded-vase9.jpg", "folded-vase5.jpg"],
       "swap": ["folded-vase6.jpg", "folded-vase8.jpg", "folded-vase7.jpg", "folded-vase9.jpg", "folded-vase5.jpg"],
       "studio": {"exposure":0,"warmth":0,"tint":0,"colour":100},
@@ -142,12 +163,16 @@
     },
     {
       "folder": "boj",
-      "looks": {"boj8.jpg":{"colour":40,"exposure":15}},
+      "ai": ["boj23.jpg", "boj14.jpg", "boj7.jpg", "boj13.jpg", "boj3.jpg", "boj4.jpg", "boj5.jpg", "boj9.jpg", "boj10.jpg", "boj11.jpg", "boj12.jpg", "boj22.jpg", "boj2.jpg", "boj24.jpg", "boj25.jpg"],
+      "looks": {"boj1.jpg":{"exposure":30,"warmth":-10,"colour":45},"boj3.jpg":{"exposure":65,"warmth":-10,"colour":-35},"boj4.jpg":{"exposure":50,"warmth":-20,"colour":-20},"boj9.jpg":{"colour":100,"contrast":55},"boj2.jpg":{"exposure":35,"colour":65},"boj24.jpg":{"exposure":35},"boj25.jpg":{"exposure":55}},
       "top": "boj13.jpg",
-      "media": ["boj7.jpg", "boj8.jpg", "boj1.jpg", "boj13.jpg", "boj14.jpg", "boj2.jpg", "boj3.jpg", "boj4.jpg", "boj5.jpg", "boj6.jpg", "boj9.jpg", "boj10.jpg", "boj11.jpg", "boj12.jpg", "boj22.jpg"],
-      "swap": "boj8.jpg",
+      "finished": true,
+      "media": ["boj23.jpg", "boj26.jpg", "boj8.jpg", "boj14.jpg", "boj7.jpg", "boj1.jpg", "boj13.jpg", "boj3.jpg", "boj4.jpg", "boj5.jpg", "boj9.jpg", "boj10.jpg", "boj11.jpg", "boj12.jpg", "boj22.jpg", "boj2.jpg", "boj24.jpg", "boj25.jpg", "boj6.jpg"],
+      "play": false,
+      "swap": ["boj26.jpg", "boj8.jpg"],
       "studio": {"exposure":-10,"warmth":-10,"tint":0,"colour":100},
-      "frame": "3:4"
+      "frame": "9:16",
+      "copies": {"boj26.jpg":"boj25.jpg","boj8.jpg":"boj23.jpg"}
     },
     {
       "folder": "dutch-design-week-2014",
@@ -235,9 +260,10 @@
     },
     {
       "folder": "lingerak-font",
+      "top": "lingerak-font4.jpg",
+      "finished": true,
       "media": ["lingerak-font4.jpg", "lingerak-font2.jpg", "lingerak-font3.jpg"],
-      "frame": "16:9",
-      "top": "lingerak-font4.jpg"
+      "frame": "16:9"
     },
     {
       "folder": "the-art-is-always-better",
@@ -249,19 +275,28 @@
     },
     {
       "folder": "oso",
-      "media": ["oso1.jpg", "oso2.jpg", "oso3.jpg"],
-      "wip": true,
-      "frame": "3:4",
-      "top": ["oso1.jpg", "oso2.jpg"]
+      "ai": ["oso4.jpg", "oso5.jpg", "oso6.jpg", "oso7.jpg", "oso8.jpg", "oso9.jpg", "oso12.jpg"],
+      "top": ["oso1.jpg", "oso2.jpg"],
+      "media": ["oso4.jpg", "oso5.jpg", "oso6.jpg", "oso7.jpg", "oso8.jpg", "oso9.jpg", "oso10.jpg", "oso11.jpg", "oso12.jpg", "oso1.jpg", "oso2.jpg", "oso3.jpg", "oso13.jpg", "oso14.jpg", "oso15.jpg", "oso16.jpg", "oso17.jpg", "oso18.jpg", "oso19.jpg"],
+      "swap": ["oso5.jpg", "oso6.jpg", "oso7.jpg", "oso8.jpg", "oso9.jpg", "oso12.jpg"],
+      "studio": {"exposure":0,"warmth":0,"tint":0,"colour":0},
+      "frame": "3:4"
     },
     {
       "folder": "me-and-my-muses",
-      "media": ["me-and-my-muses1.jpg", "me-and-my-muses2.jpg", "me-and-my-muses3.jpg", "me-and-my-muses4.jpg", "me-and-my-muses5.jpg", "me-and-my-muses6.jpg"],
+      "finished": true,
+      "top": "me-and-my-muses16.jpg",
+      "media": ["me-and-my-muses1.jpg", "me-and-my-muses2.jpg", "me-and-my-muses3.jpg", "me-and-my-muses4.jpg", "me-and-my-muses5.jpg", "me-and-my-muses6.jpg", "me-and-my-muses7.jpg", "me-and-my-muses8.jpg", "me-and-my-muses9.jpg", "me-and-my-muses10.jpg", "me-and-my-muses11.jpg", "me-and-my-muses12.jpg", "me-and-my-muses13.jpg", "me-and-my-muses14.jpg", "me-and-my-muses15.jpg", "me-and-my-muses16.jpg"],
+      "play": false,
       "swap": ["me-and-my-muses2.jpg", "me-and-my-muses3.jpg", "me-and-my-muses4.jpg", "me-and-my-muses5.jpg", "me-and-my-muses6.jpg"],
-      "frame": "1:1"
+      "looks": {"me-and-my-muses8.jpg":{"exposure":60,"warmth":-10,"colour":60,"plain":true,"from":"original","cut":{"x":0,"y":0.17962962962962964,"w":1,"h":0.6666666666666666,"ratio":1,"label":"Square"}},"me-and-my-muses9.jpg":{"exposure":60,"warmth":-10,"colour":60,"plain":true,"from":"original","cut":{"x":0.027777777777777776,"y":0.17037037037037037,"w":0.9722222222222222,"h":0.6481481481481481,"ratio":1,"label":"Square"}},"me-and-my-muses10.jpg":{"exposure":60,"warmth":-10,"colour":60,"plain":true,"from":"original","cut":{"x":0,"y":0.16666666666666666,"w":1,"h":0.6666666666666666,"ratio":1,"label":"Square"}},"me-and-my-muses11.jpg":{"exposure":60,"warmth":-10,"colour":60,"plain":true,"from":"original","cut":{"x":0,"y":0.17222222222222222,"w":1,"h":0.6666666666666666,"ratio":1,"label":"Square"}},"me-and-my-muses12.jpg":{"exposure":60,"warmth":-10,"colour":60,"plain":true,"from":"original","cut":{"x":0,"y":0.2,"w":1,"h":0.6666666666666666,"ratio":1,"label":"Square"}},"me-and-my-muses13.jpg":{"exposure":60,"warmth":-10,"colour":60,"plain":true,"from":"original","cut":{"x":0,"y":0.2037037037037037,"w":1,"h":0.6666666666666666,"ratio":1,"label":"Square"}},"me-and-my-muses14.jpg":{"exposure":60,"warmth":-10,"colour":60,"plain":true,"from":"original","cut":{"x":0.10555555555555556,"y":0.37592592592592594,"w":0.7888888888888889,"h":0.3942782225968066,"ratio":1.3333333333333333,"label":"4:3"}},"me-and-my-muses15.jpg":{"exposure":35,"colour":25,"contrast":10,"plain":true,"from":"original","cut":{"x":0,"y":0.26220040913500814,"w":0.8579521229064543,"h":0.4289760614532272,"ratio":1.3333333333333333,"label":"4:3"}},"me-and-my-muses16.jpg":{"exposure":10,"warmth":5,"colour":50,"plain":true,"from":"original","cut":{"x":0,"y":0.1821646341463415,"w":1,"h":0.5625,"ratio":1.3333333333333333,"label":"4:3"}}},
+      "studio": {"exposure":0,"warmth":0,"tint":0,"colour":0},
+      "frame": "1:1",
+      "copies": {"me-and-my-muses7.jpg":"me-and-my-muses1.jpg"}
     },
     {
       "folder": "lamp",
+      "ai": ["lamp4.jpg", "lamp5.jpg", "lamp6.jpg", "lamp7.jpg", "lamp8.jpg"],
       "reverse": true,
       "top": "lamp2.jpg",
       "media": ["lamp4.jpg", "lamp5.jpg", "lamp6.jpg", "lamp7.jpg", "lamp8.jpg", "lamp2.jpg", "lamp3.jpg", "lamp1.jpg", "lamp9.jpg", "lamp10.jpg", "lamp11.jpg", "lamp12.jpg"],
@@ -271,6 +306,7 @@
     },
     {
       "folder": "chairly",
+      "ai": ["chairly1.jpg"],
       "media": ["chairly1.jpg", "chairly8.jpg", "chairly9.jpg", "chairly10.jpg"],
       "hover": "chairly-hover.mp4",
       "filmLook": {"exposure":45,"warmth":0,"tint":0,"colour":55},
@@ -279,32 +315,39 @@
     },
     {
       "folder": "st-even",
+      "ai": ["st-even17.jpg", "st-even-hover.mp4"],
       "top": "st-even4.jpg",
-      "media": ["st-even17.jpg", "st-even16.jpg", "st-even4.jpg", "st-even8.jpg", "st-even5.jpg", "st-even7.jpg"],
+      "looks": {"st-even5.jpg":{"exposure":-10}},
+      "media": ["st-even17.jpg", "st-even16.jpg", "st-even4.jpg", "st-even8.jpg", "st-even5.jpg", "st-even7.jpg", "st-even2.jpg", "st-even6.jpg"],
+      "finished": true,
       "hover": "st-even-hover.mp4",
       "filmLook": {"exposure":-10,"warmth":10,"tint":0,"colour":90},
-      "looks": {"st-even17.jpg":{"studio":false}},
       "studio": {"exposure":15,"warmth":-5,"tint":0,"colour":100},
       "frame": "1:1"
     },
     {
       "folder": "drawers-desk",
+      "ai": ["drawers-desk3.jpg", "drawers-desk2.jpg", "drawers-desk5.jpg", "drawers-desk4.jpg", "drawers-desk6.jpg", "drawers-desk7.jpg"],
       "top": "drawers-desk8.jpg",
-      "media": ["drawers-desk3.jpg", "drawers-desk2.jpg", "drawers-desk5.jpg", "drawers-desk4.jpg", "drawers-desk6.jpg", "drawers-desk7.jpg", "drawers-desk8.jpg", "drawers-desk9.jpg", "drawers-desk10.jpg", "drawers-desk11.jpg", "drawers-desk12.jpg", "drawers-desk13.jpg", "drawers-desk14.jpg", "drawers-desk1.jpg"],
+      "looks": {"drawers-desk10.jpg":{"exposure":-10}},
+      "media": ["drawers-desk3.jpg", "drawers-desk2.jpg", "drawers-desk5.jpg", "drawers-desk4.jpg", "drawers-desk6.jpg", "drawers-desk7.jpg", "drawers-desk8.jpg", "drawers-desk9.jpg", "drawers-desk10.jpg", "drawers-desk11.jpg", "drawers-desk12.jpg", "drawers-desk13.jpg", "drawers-desk14.jpg"],
       "swap": ["drawers-desk2.jpg", "drawers-desk5.jpg", "drawers-desk4.jpg", "drawers-desk6.jpg", "drawers-desk7.jpg"],
       "studio": {"exposure":0,"warmth":5,"tint":0,"colour":40},
       "frame": "3:4"
     },
     {
       "folder": "beet-projector2",
+      "ai": ["beet-projector2-8.jpg", "beet-projector2-9.jpg", "beet-projector2-10.jpg", "beet-projector2-11.jpg", "beet-projector2-12.jpg", "beet-projector2-13.jpg", "beet-projector2-14.jpg", "beet-projector2-15.jpg", "beet-projector2-16.jpg"],
       "top": "beet-projector2-17.jpg",
       "media": ["beet-projector2-8.jpg", "beet-projector2-9.jpg", "beet-projector2-10.jpg", "beet-projector2-11.jpg", "beet-projector2-12.jpg", "beet-projector2-13.jpg", "beet-projector2-14.jpg", "beet-projector2-15.jpg", "beet-projector2-16.jpg", "beet-projector2-17.jpg", "beet-projector2-19.jpg", "beet-projector2-18.jpg", "beet-projector2-7.jpg", "beet-projector2-1.jpg"],
+      "finished": true,
       "swap": ["beet-projector2-9.jpg", "beet-projector2-10.jpg", "beet-projector2-11.jpg", "beet-projector2-12.jpg", "beet-projector2-13.jpg", "beet-projector2-14.jpg", "beet-projector2-15.jpg", "beet-projector2-16.jpg"],
       "studio": {"exposure":5,"warmth":0,"tint":0,"colour":100},
       "frame": "1:1"
     },
     {
       "folder": "magdalena",
+      "ai": ["magdalena2.jpg"],
       "looks": {"magdalena1.jpg":{"exposure":60,"colour":100,"warmth":10}},
       "media": ["magdalena2.jpg", "magdalena1.jpg"],
       "studio": {"exposure":-20,"warmth":5,"tint":5,"colour":0},
@@ -313,14 +356,17 @@
     },
     {
       "folder": "nr-193-nr-202",
-      "top": "nr-193-nr-202-15.jpg",
-      "media": ["nr-193-nr-202-6.jpg", "nr-193-nr-202-7.jpg", "nr-193-nr-202-8.jpg", "nr-193-nr-202-9.jpg", "nr-193-nr-202-10.jpg", "nr-193-nr-202-11.jpg", "nr-193-nr-202-12.jpg", "nr-193-nr-202-13.jpg", "nr-193-nr-202-1.jpg", "nr-193-nr-202-14.jpg", "nr-193-nr-202-15.jpg"],
+      "ai": ["nr-193-nr-202-6.jpg", "nr-193-nr-202-7.jpg"],
+      "top": ["nr-193-nr-202-9.jpg", "nr-193-nr-202-10.jpg"],
+      "finished": true,
+      "media": ["nr-193-nr-202-6.jpg", "nr-193-nr-202-7.jpg", "nr-193-nr-202-8.jpg", "nr-193-nr-202-9.jpg", "nr-193-nr-202-10.jpg", "nr-193-nr-202-11.jpg", "nr-193-nr-202-12.jpg", "nr-193-nr-202-13.jpg", "nr-193-nr-202-1.jpg", "nr-193-nr-202-14.jpg", "nr-193-nr-202-16.jpg"],
       "swap": "nr-193-nr-202-7.jpg",
       "studio": {"exposure":15,"warmth":0,"tint":5,"colour":45},
       "frame": "3:4"
     },
     {
       "folder": "drawers-chair",
+      "ai": ["drawers-chair2.jpg"],
       "top": ["drawers-chair2.jpg", "drawers-chair3.jpg"],
       "media": ["drawers-chair2.jpg", "drawers-chair3.jpg", "drawers-chair1.jpg"],
       "swap": "drawers-chair1.jpg",
@@ -329,6 +375,7 @@
     },
     {
       "folder": "tower",
+      "ai": ["tower1.jpg", "tower9.jpg", "tower10.jpg", "tower11.jpg", "tower12.jpg"],
       "reverse": true,
       "media": ["tower1.jpg", "tower9.jpg", "tower10.jpg", "tower11.jpg", "tower12.jpg"],
       "swap": ["tower9.jpg", "tower10.jpg", "tower11.jpg", "tower12.jpg"],
@@ -337,10 +384,12 @@
     },
     {
       "folder": "art-apparatus",
-      "media": ["art-apparatus1.jpg"],
-      "wip": true,
-      "frame": "4:3",
-      "top": "art-apparatus1.jpg"
+      "ai": ["art-apparatus2.jpg"],
+      "top": "art-apparatus4.jpg",
+      "looks": {"art-apparatus2.jpg":{"exposure":10,"contrast":15,"tint":0,"colour":80}},
+      "media": ["art-apparatus2.jpg", "art-apparatus3.jpg", "art-apparatus4.jpg", "art-apparatus5.jpg"],
+      "studio": {"exposure":0,"warmth":0,"tint":0,"colour":0},
+      "frame": "3:4"
     },
     {
       "folder": "pfaff-station",
@@ -350,10 +399,20 @@
     },
     {
       "folder": "melle-l",
+      "ai": ["melle-l2.jpg", "melle-l3.jpg"],
       "media": ["melle-l2.jpg", "melle-l3.jpg"],
       "swap": "melle-l3.jpg",
       "studio": {"exposure":25,"warmth":-5,"tint":10,"colour":0},
       "frame": "1:1"
+    },
+    {
+      "folder": "ruis",
+      "ai": ["ruis1.jpg", "ruis3.jpg"],
+      "top": "ruis1.jpg",
+      "media": ["ruis1.jpg", "ruis2.jpg", "ruis3.jpg", "ruis4.jpg"],
+      "swap": "ruis3.jpg",
+      "studio": {"exposure":0,"warmth":0,"tint":0,"colour":0},
+      "frame": "4:3"
     }
   ]
 }
