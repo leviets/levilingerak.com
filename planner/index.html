@@ -7,7 +7,9 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Planner">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script>/* Nachtmodus van 20:00 tot 8:00; de statusbalk van de beginscherm-app kleurt mee */
+(function(){var h=new Date().getHours(),n=h>=20||h<8;
+document.write('<meta name="apple-mobile-web-app-status-bar-style" content="'+(n?'black-translucent':'default')+'"><meta name="theme-color" content="'+(n?'#1f1813':'#ffffff')+'">');})()</script>
 <link rel="icon" type="image/png" href="../Profile/Pictures/logo.png">
 <link rel="apple-touch-icon" href="../Profile/Pictures/logo.png">
 <style>
@@ -43,10 +45,6 @@ section{display:flex;flex-direction:column;padding:20px 18px;padding:calc(env(sa
 .row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 .date{opacity:.85;font-weight:600}
 h1{font-family:"Levilingerak",Jost,sans-serif;font-weight:normal;line-height:1.05;margin:0;font-size:36px;font-size:clamp(32px,9vw,48px)}
-.sw{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:500}
-.sw i{width:46px;height:28px;border-radius:99px;background:rgba(31,24,19,.2);position:relative;transition:background .2s;margin-left:8px}
-.sw i:after{content:'';position:absolute;top:4px;left:4px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .2s}
-.night .sw i{background:var(--acc)}.night .sw i:after{left:22px;background:var(--accInk)}
 .k1{--c:var(--k1)}.k2{--c:var(--k2)}.k3{--c:var(--k3)}.k4{--c:var(--k4)}.k5{--c:var(--k5)}.k6{--c:var(--k6)}.ktodo{--c:var(--ink)}
 .picks{display:flex;flex-wrap:wrap;margin:16px -4px 0}
 .pick{min-height:44px;margin:4px;padding:0 16px 0 12px;border-radius:99px;background:var(--ghost);font-weight:700;display:inline-flex;align-items:center}
@@ -87,8 +85,8 @@ li .x{flex:none;width:44px;height:44px;font-size:24px;line-height:1;color:var(--
 body.drag .dropzone{display:block}
 /* Weken: 4 kolommen, 7 rijen */
 #weeks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto repeat(7,auto);grid-auto-flow:column;grid-gap:6px 5px;gap:6px 5px;touch-action:pan-y}
-#weeks.sl{animation:sl .28s ease-out}#weeks.sr{animation:sr .28s ease-out}
-@keyframes sl{from{transform:translateX(40px);opacity:.3}}@keyframes sr{from{transform:translateX(-40px);opacity:.3}}
+.wwrap{overflow:hidden;padding:3px;margin:-3px}
+#weeks{will-change:transform}
 .wk{font-size:13px;font-weight:800;color:var(--mute);text-align:center;padding-bottom:2px;border-bottom:2px dashed var(--line)}
 .wk span{font-weight:600}
 .wk.now{color:var(--acc);border-color:var(--acc)}
@@ -144,9 +142,9 @@ body.drag #trash{display:block}
 .acts button{flex:1;min-height:48px;margin:4px;border-radius:14px;background:var(--soft);font-weight:600;white-space:nowrap;padding:0 10px}
 .acts .del{color:var(--today)}
 .acts .main{background:var(--acc);color:var(--accInk)}
-@media(prefers-reduced-motion:reduce){.blobs i{animation:none}#toast{transition:none}#weeks.sl,#weeks.sr{animation:none}}
+@media(prefers-reduced-motion:reduce){.blobs i{animation:none}#toast{transition:none}}
 </style>
-<script>(function(){var n=null;try{n=localStorage.getItem('planner-night')}catch(e){}if(n===null)n=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'1':'0';if(n==='1')document.documentElement.className+=' night';var g=null;try{g=JSON.parse(localStorage.getItem('planner-gh')||'null')}catch(e){}if(!g||!g.token)document.documentElement.className+=' locked'})()</script>
+<script>(function(){var h=new Date().getHours();if(h>=20||h<8)document.documentElement.className+=' night';var g=null;try{g=JSON.parse(localStorage.getItem('planner-gh')||'null')}catch(e){}if(!g||!g.token)document.documentElement.className+=' locked'})()</script>
 </head>
 <body>
 <div id="toast" role="status"></div>
@@ -154,7 +152,7 @@ body.drag #trash{display:block}
 <main id="pages">
   <section id="home">
     <div class="blobs" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
-    <div class="row"><span class="date" id="today"></span><button class="sw" id="nightSw" aria-pressed="false" aria-label="Nachtmodus">Nacht<i></i></button></div>
+    <div class="row"><span class="date" id="today"></span></div>
     <h1>Wat moet er gebeuren?</h1>
     <div class="picks" id="picks" role="group" aria-label="Soort">
       <button class="pick k3" data-c="werk" aria-pressed="false"><span class="box"></span>Werk</button>
@@ -446,7 +444,7 @@ function render(){
       grid+='<div class="cell'+cls+'" data-k="'+k+'"><span class="dn">'+DAYS[d.getDay()].slice(0,2)+' <b>'+d.getDate()+'</b></span>'+(h?'<span class="hol'+(h.off?' off':'')+'">'+h.n+'</span>':'')+list.map(function(e){return '<button class="task'+(e[1].done?' done':'')+' '+kc(e[1].cat)+'" data-id="'+esc(e[0])+'">'+esc(e[1].text)+'</button>'}).join('')+'</div>';
     }
   }
-  html+='<div id="weeks" class="'+slide+'">'+grid+'</div><div class="wnav"><button data-w="-1" aria-label="Week terug">‹</button><button data-w="1" aria-label="Week verder">›</button></div>';
+  html+='<div class="wwrap"><div id="weeks">'+grid+'</div></div><div class="wnav"><button data-w="-1" aria-label="Week terug">‹</button><button data-w="1" aria-label="Week verder">›</button></div>';
   var nDone=all.filter(function(e){return e[1].done}).length;
   if(nDone)html+='<button class="back" id="clearDone">Afgevinkte taken wissen ('+nDone+')</button>';
   $('days').innerHTML=html;
@@ -454,13 +452,45 @@ function render(){
 var busy=function(){return !$('dlg').hidden||(drag&&drag.on)};
 
 /* ---------- Weken verschuiven ---------- */
-function shift(n){var old=wOff;wOff+=n;slide=reduce()?'':(wOff>old?'sl':'sr');render();slide=''}
-var sw=null;
-$('days').addEventListener('touchstart',function(e){if(e.touches.length!==1||!e.target.closest('#weeks')){sw=null;return}sw={x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});
-$('days').addEventListener('touchend',function(e){
-  if(!sw||(drag&&drag.on)||Date.now()-dragEnd<450){sw=null;return}
-  var t=e.changedTouches[0],dx=t.clientX-sw.x,dy=t.clientY-sw.y;sw=null;
-  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){clearTimeout(tap.h);tap={};shift(dx<0?1:-1)}
+// De weken volgen je vinger en schuiven daarna soepel door
+var sw=null,animating=false;
+function setX(el,x,ms,op){
+  var tr=ms?'transform '+ms+'ms cubic-bezier(.2,.8,.2,1),opacity '+ms+'ms ease':'none';
+  el.style.webkitTransition=tr;el.style.transition=tr;
+  el.style.webkitTransform=el.style.transform='translate3d('+x+'px,0,0)';
+  el.style.opacity=op==null?1:op;
+}
+function shift(n){
+  var el=$('weeks');
+  if(animating)return;
+  if(reduce()||!el){wOff+=n;render();return}
+  animating=true;
+  var w=el.offsetWidth||320;
+  setX(el,-n*w,200,0);
+  setTimeout(function(){
+    wOff+=n;render();
+    var e2=$('weeks');setX(e2,n*w*.3,0,0);void e2.offsetWidth;setX(e2,0,260,1);
+    setTimeout(function(){animating=false;e2.style.transition=e2.style.webkitTransition=e2.style.transform=e2.style.webkitTransform=''},280);
+  },200);
+}
+$('days').addEventListener('touchstart',function(e){
+  if(e.touches.length!==1||animating||!e.target.closest('#weeks')){sw=null;return}
+  sw={x:e.touches[0].clientX,y:e.touches[0].clientY,dir:null,dx:0};
+},{passive:true});
+$('days').addEventListener('touchmove',function(e){
+  if(!sw||(drag&&drag.on))return;
+  var dx=e.touches[0].clientX-sw.x,dy=e.touches[0].clientY-sw.y;
+  if(!sw.dir&&(Math.abs(dx)>8||Math.abs(dy)>8))sw.dir=Math.abs(dx)>Math.abs(dy)?'h':'v';
+  if(sw.dir!=='h')return;
+  e.preventDefault();sw.dx=dx;
+  var el=$('weeks');if(el)setX(el,dx,0,1-Math.min(.5,Math.abs(dx)/(el.offsetWidth||320)));
+},{passive:false});
+$('days').addEventListener('touchend',function(){
+  if(!sw)return;var s=sw;sw=null;
+  if(s.dir!=='h'||(drag&&drag.on))return;
+  clearTimeout(tap.h);tap={};
+  if(Math.abs(s.dx)>60)shift(s.dx<0?1:-1);
+  else{var el=$('weeks');if(el)setX(el,0,200,1)}
 });
 
 /* ---------- Tikken in de planner ---------- */
@@ -578,13 +608,17 @@ if(window.PointerEvent){
 }
 
 /* ---------- Nachtmodus ---------- */
+// Automatisch: nacht van 20:00 tot 8:00, elke minuut gecontroleerd
 var root=document.documentElement;
-var syncSw=function(){$('nightSw').setAttribute('aria-pressed',root.classList.contains('night'))};
-$('nightSw').addEventListener('click',function(){var on=root.classList.toggle('night');ls.set('planner-night',on?'1':'0');syncSw()});
-syncSw();
+function autoNight(){
+  var h=new Date().getHours(),n=h>=20||h<8;
+  if(root.classList.contains('night')!==n){if(n)root.classList.add('night');else root.classList.remove('night')}
+  var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute('content',n?'#1f1813':'#ffffff');
+}
+autoNight();setInterval(autoNight,60000);
 
 /* ---------- Nieuwere versie? Dan meteen opnieuw laden (de site wordt 10 minuten bewaard) ---------- */
-var PLANNER_VERSION='2026-12-27e';
+var PLANNER_VERSION='2026-12-28a';
 function checkVersion(){
   if(!window.fetch)return;
   fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
