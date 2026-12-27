@@ -84,9 +84,10 @@ li .x{flex:none;width:44px;height:44px;font-size:24px;line-height:1;color:var(--
 .dropzone{display:none;padding:14px;border:2px dashed var(--line);border-radius:14px;text-align:center;color:var(--mute);font-size:14px}
 body.drag .dropzone{display:block}
 /* Weken: 4 kolommen, 7 rijen */
-#weeks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto repeat(7,auto);grid-auto-flow:column;grid-gap:6px 5px;gap:6px 5px;touch-action:pan-y}
+/* Strook van 6 weken: 1 links buiten beeld, 4 zichtbaar, 1 rechts buiten beeld */
+#weeks{display:grid;width:calc(150% + 2.5px);grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:auto repeat(7,auto);grid-auto-flow:column;grid-gap:6px 5px;gap:6px 5px;touch-action:pan-y;-webkit-transform:translate3d(calc(-16.6667% - .8333px),0,0);transform:translate3d(calc(-16.6667% - .8333px),0,0)}
 .wwrap{overflow:hidden;padding:3px;margin:-3px}
-#weeks{will-change:transform}
+#weeks{will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden}
 .wk{font-size:13px;font-weight:800;color:var(--mute);text-align:center;padding-bottom:2px;border-bottom:2px dashed var(--line)}
 .wk span{font-weight:600}
 .wk.now{color:var(--acc);border-color:var(--acc)}
@@ -433,7 +434,7 @@ function render(){
     for(var d=parseYmd(e[1].date),x=0;ymd(d)<=e[1].until&&x<120;d=addDays(d,1),x++)vak[ymd(d)]=n%6+1;
   });
   var grid='';
-  for(var w=0;w<4;w++){
+  for(var w=-1;w<5;w++){
     var wm=addDays(mon,w*7),we=addDays(wm,6);
     grid+='<div class="wk'+(ymd(wm)===s0?' now':'')+'">Week '+isoWeek(wm)+'<br><span>'+wm.getDate()+' '+MON[wm.getMonth()]+'–'+we.getDate()+' '+MON[we.getMonth()]+'</span></div>';
     for(var i=0;i<7;i++){
@@ -449,29 +450,27 @@ function render(){
   if(nDone)html+='<button class="back" id="clearDone">Afgevinkte taken wissen ('+nDone+')</button>';
   $('days').innerHTML=html;
 }
-var busy=function(){return !$('dlg').hidden||(drag&&drag.on)};
+var busy=function(){return !$('dlg').hidden||(drag&&drag.on)||animating};
 
 /* ---------- Weken verschuiven ---------- */
-// De weken volgen je vinger en schuiven daarna soepel door
+// De strook schuift precies één week op; daarna wordt hij stil vervangen door dezelfde weken,
+// zodat je alleen de nieuwe week ziet binnenkomen.
 var sw=null,animating=false;
-function setX(el,x,ms,op){
-  var tr=ms?'transform '+ms+'ms cubic-bezier(.2,.8,.2,1),opacity '+ms+'ms ease':'none';
+function step(el){var h=el.querySelectorAll('.wk');return h.length>1?h[1].offsetLeft-h[0].offsetLeft:(el.offsetWidth/6)}
+function setX(el,x,ms){
+  var tr=ms?'transform '+ms+'ms cubic-bezier(.25,.8,.25,1)':'none';
   el.style.webkitTransition=tr;el.style.transition=tr;
   el.style.webkitTransform=el.style.transform='translate3d('+x+'px,0,0)';
-  el.style.opacity=op==null?1:op;
 }
 function shift(n){
   var el=$('weeks');
   if(animating)return;
   if(reduce()||!el){wOff+=n;render();return}
   animating=true;
-  var w=el.offsetWidth||320;
-  setX(el,-n*w,200,0);
-  setTimeout(function(){
-    wOff+=n;render();
-    var e2=$('weeks');setX(e2,n*w*.3,0,0);void e2.offsetWidth;setX(e2,0,260,1);
-    setTimeout(function(){animating=false;e2.style.transition=e2.style.webkitTransition=e2.style.transform=e2.style.webkitTransform=''},280);
-  },200);
+  var s=step(el),done=false;
+  var finish=function(){if(done)return;done=true;wOff+=n;animating=false;render()};
+  setX(el,-s-n*s,260);
+  el.addEventListener('transitionend',finish);setTimeout(finish,320);
 }
 $('days').addEventListener('touchstart',function(e){
   if(e.touches.length!==1||animating||!e.target.closest('#weeks')){sw=null;return}
@@ -482,15 +481,19 @@ $('days').addEventListener('touchmove',function(e){
   var dx=e.touches[0].clientX-sw.x,dy=e.touches[0].clientY-sw.y;
   if(!sw.dir&&(Math.abs(dx)>8||Math.abs(dy)>8))sw.dir=Math.abs(dx)>Math.abs(dy)?'h':'v';
   if(sw.dir!=='h')return;
-  e.preventDefault();sw.dx=dx;
-  var el=$('weeks');if(el)setX(el,dx,0,1-Math.min(.5,Math.abs(dx)/(el.offsetWidth||320)));
+  e.preventDefault();
+  var el=$('weeks');if(!el)return;
+  var s=step(el);sw.dx=Math.max(-s,Math.min(s,dx));
+  setX(el,-s+sw.dx,0);
 },{passive:false});
 $('days').addEventListener('touchend',function(){
-  if(!sw)return;var s=sw;sw=null;
-  if(s.dir!=='h'||(drag&&drag.on))return;
+  if(!sw)return;var t=sw;sw=null;
+  if(t.dir!=='h'||(drag&&drag.on))return;
   clearTimeout(tap.h);tap={};
-  if(Math.abs(s.dx)>60)shift(s.dx<0?1:-1);
-  else{var el=$('weeks');if(el)setX(el,0,200,1)}
+  var el=$('weeks');if(!el)return;
+  var s=step(el);
+  if(Math.abs(t.dx)>Math.min(50,s*.3))shift(t.dx<0?1:-1);
+  else{setX(el,-s,200);setTimeout(function(){if(el.parentNode){el.style.transition=el.style.webkitTransition=el.style.transform=el.style.webkitTransform=''}},220)}
 });
 
 /* ---------- Tikken in de planner ---------- */
@@ -618,7 +621,7 @@ function autoNight(){
 autoNight();setInterval(autoNight,60000);
 
 /* ---------- Nieuwere versie? Dan meteen opnieuw laden (de site wordt 10 minuten bewaard) ---------- */
-var PLANNER_VERSION='2026-12-28a';
+var PLANNER_VERSION='2026-12-28b';
 function checkVersion(){
   if(!window.fetch)return;
   fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
