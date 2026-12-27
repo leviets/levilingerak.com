@@ -580,11 +580,22 @@ var syncSw=function(){$('nightSw').setAttribute('aria-pressed',root.classList.co
 $('nightSw').addEventListener('click',function(){var on=root.classList.toggle('night');ls.set('planner-night',on?'1':'0');syncSw()});
 syncSw();
 
+/* ---------- Nieuwere versie? Dan meteen opnieuw laden (de site wordt 10 minuten bewaard) ---------- */
+var PLANNER_VERSION='2026-12-27c';
+function checkVersion(){
+  if(!window.fetch)return;
+  fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
+    var m=t.match(/PLANNER_VERSION='([^']+)'/);
+    if(m&&m[1]!==PLANNER_VERSION&&sessionStorage.getItem('planner-reloaded')!==m[1]){sessionStorage.setItem('planner-reloaded',m[1]);location.replace(location.pathname+'?v='+m[1])}
+  }).catch(function(){});
+}
+checkVersion();
+
 /* ---------- Start ---------- */
 loadLocal();drawPicks();render();drawSync();
 if(gh&&gh.token)sync();else setTimeout(openSetup,600);
 // Terug naar de app: nieuwe dag tekenen en vernieuwen; elke minuut vernieuwen zolang hij open is
-document.addEventListener('visibilitychange',function(){if(!document.hidden){if(!busy())render();if(gh&&gh.token)sync()}});
+document.addEventListener('visibilitychange',function(){if(!document.hidden){if(!busy())render();if(gh&&gh.token)sync();checkVersion()}});
 setInterval(function(){if(!document.hidden&&gh&&gh.token&&!busy())sync()},60000);
 setInterval(function(){if(needRender&&!busy())render()},1000);
 })();
