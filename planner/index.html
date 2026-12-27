@@ -192,24 +192,10 @@ body.drag #trash{display:block}
 
 <!-- Koppelen met GitHub -->
 <div class="modal" id="setup" hidden>
-  <div class="sheet" role="dialog" aria-modal="true" aria-label="Opslag instellen">
-    <h2>Opslag op je telefoon en laptop</h2>
-    <p>Je taken worden bewaard in je privé-repository op GitHub. Vul op elk apparaat één keer je sleutel in.</p>
-    <ol>
-      <li>Ga op GitHub naar <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens</b>.</li>
-      <li>Maak een token met alleen toegang tot je planner-repository en zet <b>Contents</b> op <b>Read and write</b>.</li>
-      <li>Kopieer de sleutel en plak hem hieronder.</li>
-    </ol>
-    <label class="lbl" for="ghRepo">Repository</label>
-    <input id="ghRepo" class="fld" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="gebruiker/planner-data">
-    <label class="lbl" for="ghToken">Sleutel (token)</label>
-    <input id="ghToken" class="fld" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="github_pat_…">
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Token">
+    <input id="ghToken" class="fld" type="password" aria-label="Token" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Token" enterkeyhint="go">
     <p class="status" id="setupMsg"></p>
-    <div class="acts">
-      <button class="main" id="ghSave">Verbinden</button>
-      <button class="del" id="ghForget">Sleutel wissen</button>
-      <button id="ghClose">Sluiten</button>
-    </div>
+    <div class="acts"><button class="main" id="ghSave">OK</button></div>
   </div>
 </div>
 
@@ -332,15 +318,15 @@ function drawSync(){
   b.textContent=t;
 }
 $('syncBtn').addEventListener('click',function(){if(!gh||!gh.token||syncErr)openSetup();else sync()});
-function openSetup(){$('ghRepo').value=(gh&&gh.repo)||'leviets/planner-data';$('ghToken').value=(gh&&gh.token)||'';$('setupMsg').textContent='';$('setup').hidden=false}
-$('ghClose').addEventListener('click',function(){$('setup').hidden=true});
-$('ghForget').addEventListener('click',function(){gh=null;ls.del(GH);$('ghToken').value='';$('setupMsg').textContent='Sleutel gewist op dit toestel.';drawSync()});
-$('ghSave').addEventListener('click',function(){
-  var repo=$('ghRepo').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\.git$/,'').replace(/\/$/,''),token=$('ghToken').value.trim();
-  if(!/^[\w.-]+\/[\w.-]+$/.test(repo)||!token){$('setupMsg').textContent='Vul de repository (gebruiker/naam) en je sleutel in.';return}
-  gh={repo:repo,token:token};ls.set(GH,JSON.stringify(gh));$('setupMsg').textContent='Verbinden…';
-  sync().then(function(){if(syncErr){$('setupMsg').textContent=syncErr+'.'}else{$('setup').hidden=true;toast('Verbonden, je taken worden nu bewaard')}});
-});
+var REPO='leviets/planner-data';
+function openSetup(){$('ghToken').value='';$('setupMsg').textContent='';$('setup').hidden=false;try{$('ghToken').focus()}catch(e){}}
+function saveToken(){
+  var token=$('ghToken').value.trim();if(!token){$('ghToken').focus();return}
+  gh={repo:(gh&&gh.repo)||REPO,token:token};ls.set(GH,JSON.stringify(gh));$('setupMsg').textContent='…';
+  sync().then(function(){if(syncErr){$('setupMsg').textContent=syncErr}else{$('setup').hidden=true;toast('Verbonden')}});
+}
+$('ghSave').addEventListener('click',saveToken);
+$('ghToken').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();saveToken()}});
 
 /* ---------- Toast ---------- */
 function toast(t,undo){
