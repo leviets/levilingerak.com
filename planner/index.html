@@ -124,6 +124,8 @@ body.drag #trash{display:block}
 #syncBtn.warn{color:var(--today);font-weight:600}
 /* Vensters (eigen modal, werkt ook op oudere iOS) */
 .modal{position:fixed;top:0;right:0;bottom:0;left:0;z-index:25;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+#setup{background:var(--bg)}
+.locked #pages,.locked #toast{visibility:hidden}
 .sheet{width:100%;max-width:440px;max-height:90vh;overflow-y:auto;-webkit-overflow-scrolling:touch;border-radius:22px;padding:20px;background:var(--bg);color:var(--ink)}
 .sheet h2{font-size:20px;margin:0 0 8px}
 .sheet p{margin:0 0 10px;font-size:15px}
@@ -144,7 +146,7 @@ body.drag #trash{display:block}
 .acts .main{background:var(--acc);color:var(--accInk)}
 @media(prefers-reduced-motion:reduce){.blobs i{animation:none}#toast{transition:none}#weeks.sl,#weeks.sr{animation:none}}
 </style>
-<script>(function(){var n=null;try{n=localStorage.getItem('planner-night')}catch(e){}if(n===null)n=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'1':'0';if(n==='1')document.documentElement.className+=' night'})()</script>
+<script>(function(){var n=null;try{n=localStorage.getItem('planner-night')}catch(e){}if(n===null)n=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'1':'0';if(n==='1')document.documentElement.className+=' night';var g=null;try{g=JSON.parse(localStorage.getItem('planner-gh')||'null')}catch(e){}if(!g||!g.token)document.documentElement.className+=' locked'})()</script>
 </head>
 <body>
 <div id="toast" role="status"></div>
@@ -249,7 +251,7 @@ function remove(id){delete items[id];deleted[id]=Date.now();dirty=true;saveLocal
 /* ---------- Opslag via GitHub (privé-repository) ---------- */
 var GH='planner-gh',FILE='items.json';
 var gh=null;try{gh=JSON.parse(ls.get(GH)||'null')}catch(e){gh=null}
-var sha=null,lastSync=0,syncing=false,again=false,syncT=null,syncErr='',tokenExp=null;
+var sha=null,lastSync=0,syncing=false,again=false,syncT=null,syncErr='',syncAuth=false,tokenExp=null;
 var b64e=function(str){var bytes=new TextEncoder().encode(str),bin='';for(var i=0;i<bytes.length;i+=8192)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+8192));return btoa(bin)};
 var b64d=function(b){var bin=atob(b.replace(/\s/g,'')),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new TextDecoder().decode(u)};
 function api(method,body){
@@ -277,7 +279,7 @@ function scheduleSync(){clearTimeout(syncT);syncT=setTimeout(sync,1500)}
 function sync(){
   if(!gh||!gh.token){drawSync();return Promise.resolve()}
   if(syncing){again=true;return Promise.resolve()}
-  syncing=true;syncErr='';drawSync();
+  syncing=true;syncErr='';syncAuth=false;drawSync();
   var tries=0;
   function round(){
     return api('GET').then(function(r){
@@ -299,6 +301,7 @@ function sync(){
   }
   return round().then(function(){lastSync=Date.now()},function(r){
     var s=r&&r.status;
+    syncAuth=s===401||s===403||s===404;if(s===401&&$('setup').hidden)setTimeout(openSetup,0);
     syncErr=s===401?'Sleutel ongeldig of verlopen':s===403?'Geen toegang met deze sleutel':s===404?'Repository niet gevonden':'Geen verbinding, staat wel op dit toestel';
   }).then(function(){
     syncing=false;saveLocal();
@@ -317,13 +320,14 @@ function drawSync(){
   if(tokenExp&&!syncErr){var days=Math.ceil((tokenExp-Date.now())/864e5);if(days<=14){t+=' · sleutel verloopt over '+days+' dag'+(days===1?'':'en');b.className='warn'}}
   b.textContent=t;
 }
-$('syncBtn').addEventListener('click',function(){if(!gh||!gh.token||syncErr)openSetup();else sync()});
+$('syncBtn').addEventListener('click',function(){if(!gh||!gh.token||syncAuth)openSetup();else sync()});
 var REPO='leviets/planner-data';
-function openSetup(){$('ghToken').value='';$('setupMsg').textContent='';$('setup').hidden=false;try{$('ghToken').focus()}catch(e){}}
+function openSetup(){$('ghToken').value='';$('setupMsg').textContent='';$('setup').hidden=false;document.documentElement.classList.add('locked');try{$('ghToken').focus()}catch(e){}}
+function closeSetup(){$('setup').hidden=true;document.documentElement.classList.remove('locked')}
 function saveToken(){
   var token=$('ghToken').value.trim();if(!token){$('ghToken').focus();return}
   gh={repo:(gh&&gh.repo)||REPO,token:token};ls.set(GH,JSON.stringify(gh));$('setupMsg').textContent='…';
-  sync().then(function(){if(syncErr){$('setupMsg').textContent=syncErr}else{$('setup').hidden=true;toast('Verbonden')}});
+  sync().then(function(){if(syncErr){$('setupMsg').textContent=syncErr}else{closeSetup();toast('Verbonden')}});
 }
 $('ghSave').addEventListener('click',saveToken);
 $('ghToken').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();saveToken()}});
@@ -511,7 +515,6 @@ $('dDel').addEventListener('click',function(){var id=cur;$('dlg').hidden=true;de
 $('dClose').addEventListener('click',closeDlg);
 $('dEdit').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();closeDlg()}});
 $('dlg').addEventListener('click',function(e){if(e.target===$('dlg'))closeDlg()});
-$('setup').addEventListener('click',function(e){if(e.target===$('setup'))$('setup').hidden=true});
 
 /* ---------- Verwijderen met ongedaan maken ---------- */
 function delUndo(ids){
@@ -581,7 +584,7 @@ $('nightSw').addEventListener('click',function(){var on=root.classList.toggle('n
 syncSw();
 
 /* ---------- Nieuwere versie? Dan meteen opnieuw laden (de site wordt 10 minuten bewaard) ---------- */
-var PLANNER_VERSION='2026-12-27c';
+var PLANNER_VERSION='2026-12-27d';
 function checkVersion(){
   if(!window.fetch)return;
   fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
@@ -593,7 +596,7 @@ checkVersion();
 
 /* ---------- Start ---------- */
 loadLocal();drawPicks();render();drawSync();
-if(gh&&gh.token)sync();else setTimeout(openSetup,600);
+if(gh&&gh.token)sync();else openSetup();
 // Terug naar de app: nieuwe dag tekenen en vernieuwen; elke minuut vernieuwen zolang hij open is
 document.addEventListener('visibilitychange',function(){if(!document.hidden){if(!busy())render();if(gh&&gh.token)sync();checkVersion()}});
 setInterval(function(){if(!document.hidden&&gh&&gh.token&&!busy())sync()},60000);
