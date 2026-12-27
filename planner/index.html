@@ -150,7 +150,7 @@ body.drag #trash{display:block}
 </head>
 <body>
 <div id="toast" role="status"></div>
-<div id="trash" aria-hidden="true">Sleep hierheen om te verwijderen</div>
+<div id="trash" aria-hidden="true">Verwijderen</div>
 <main id="pages">
   <section id="home">
     <div class="blobs" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
@@ -162,7 +162,7 @@ body.drag #trash{display:block}
       <button class="pick k2" data-c="school" aria-pressed="false"><span class="box"></span>School</button>
       <button class="pick ktodo" id="pickTodo" aria-pressed="false"><span class="box"></span>To-do</button>
     </div>
-    <textarea id="note" aria-label="Nieuwe taken" placeholder="Typ hier… elke regel wordt een taak.&#10;&#10;Kies hierboven werk, privé of school voor de kleur, of To-do voor je to-do-lijst. Zet er morgen, overmorgen, vrijdag of 12-1 bij, of tik in de planner een dag aan, om hem meteen in te plannen."></textarea>
+    <textarea id="note" aria-label="Nieuwe taken" placeholder="Typ hier…"></textarea>
     <div class="bar">
       <button id="add">Toevoegen</button>
       <button id="selX" hidden aria-label="Dag niet meer kiezen">×</button>
@@ -180,7 +180,7 @@ body.drag #trash{display:block}
 <div class="modal" id="dlg" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-label="Taak bewerken">
     <input id="dEdit" class="fld" aria-label="Taak bewerken" enterkeyhint="done">
-    <p class="lbl">Soort · typ #naam in de tekst voor een nieuwe soort</p>
+    <p class="lbl">Soort</p>
     <div class="chips" id="dCats"></div>
     <p class="lbl">Dag</p>
     <div class="chips" id="dChips"></div>
@@ -312,10 +312,10 @@ function sync(){
 }
 function drawSync(){
   var b=$('syncBtn'),t;b.className='';
-  if(!gh||!gh.token){t='Alleen op dit toestel · tik om je opslag te koppelen';b.className='warn'}
+  if(!gh||!gh.token){t='Alleen op dit toestel';b.className='warn'}
   else if(syncing)t='Bezig met opslaan…';
-  else if(syncErr){t=syncErr+' · tik voor instellingen';b.className='warn'}
-  else if(lastSync){var d=new Date(lastSync);t='Opgeslagen '+d.getHours()+':'+pad(d.getMinutes())+' · tik om te vernieuwen';}
+  else if(syncErr){t=syncErr;b.className='warn'}
+  else if(lastSync){var d=new Date(lastSync);t='Opgeslagen '+d.getHours()+':'+pad(d.getMinutes());}
   else t='Laden…';
   if(tokenExp&&!syncErr){var days=Math.ceil((tokenExp-Date.now())/864e5);if(days<=14){t+=' · sleutel verloopt over '+days+' dag'+(days===1?'':'en');b.className='warn'}}
   b.textContent=t;
@@ -424,8 +424,8 @@ function render(){
   var inbox=all.filter(function(e){return !e[1].date&&!e[1].todo}).sort(sortIt);
   var todos=all.filter(function(e){return e[1].todo}).sort(sortIt);
   var open=todos.filter(function(e){return !e[1].done}).length;
-  $('todoWrap').innerHTML='<div class="day"><h3>To-do'+(open?'<small>'+open+'</small>':'')+'</h3>'+(todos.length?'<ul>'+todos.map(function(e){return row(e[0],e[1])}).join('')+'</ul>':'<p class="empty">Nog niets op je to-do-lijst. Vink To-do aan bovenaan, of sleep een taak hierheen.</p>')+'</div>';
-  $('inboxWrap').innerHTML=inbox.length?'<div class="inboxhead"><h3 style="margin:0 0 8px;font-size:16px">Nog in te plannen</h3><span class="status">tik om te bewerken · vasthouden om te slepen</span></div><ul id="inbox">'+inbox.map(function(e){return row(e[0],e[1])}).join('')+'</ul>':'<div class="dropzone">Sleep hierheen om de dag weg te halen</div>';
+  $('todoWrap').innerHTML='<div class="day"><h3>To-do'+(open?'<small>'+open+'</small>':'')+'</h3>'+(todos.length?'<ul>'+todos.map(function(e){return row(e[0],e[1])}).join('')+'</ul>':'')+'</div>';
+  $('inboxWrap').innerHTML=inbox.length?'<div class="inboxhead"><h3 style="margin:0 0 8px;font-size:16px">Nog in te plannen</h3></div><ul id="inbox">'+inbox.map(function(e){return row(e[0],e[1])}).join('')+'</ul>':'<div class="dropzone">Geen dag</div>';
   var s0=ymd(startMon()),mon=addDays(startMon(),wOff*7),html='';
   var late=all.filter(function(e){var it=e[1];return it.date&&it.date<s0&&!it.done&&!it.vak&&it.src!=='canvas'}).sort(sortIt);
   if(late.length)html+='<div class="day"><h3>Blijven liggen</h3><ul>'+late.map(function(e){return row(e[0],e[1])}).join('')+'</ul></div>';
@@ -446,7 +446,7 @@ function render(){
       grid+='<div class="cell'+cls+'" data-k="'+k+'"><span class="dn">'+DAYS[d.getDay()].slice(0,2)+' <b>'+d.getDate()+'</b></span>'+(h?'<span class="hol'+(h.off?' off':'')+'">'+h.n+'</span>':'')+list.map(function(e){return '<button class="task'+(e[1].done?' done':'')+' '+kc(e[1].cat)+'" data-id="'+esc(e[0])+'">'+esc(e[1].text)+'</button>'}).join('')+'</div>';
     }
   }
-  html+='<div id="weeks" class="'+slide+'">'+grid+'</div><div class="wnav"><button data-w="-1" aria-label="Week terug">‹</button><button data-w="1" aria-label="Week verder">›</button></div><p class="legend">Veeg de weken opzij om te verschuiven. Tik een lege plek in een dag aan om daar iets toe te voegen. Tik op een taak om hem aan te passen, dubbeltik om hem te verwijderen, houd vast om te slepen.</p>';
+  html+='<div id="weeks" class="'+slide+'">'+grid+'</div><div class="wnav"><button data-w="-1" aria-label="Week terug">‹</button><button data-w="1" aria-label="Week verder">›</button></div>';
   var nDone=all.filter(function(e){return e[1].done}).length;
   if(nDone)html+='<button class="back" id="clearDone">Afgevinkte taken wissen ('+nDone+')</button>';
   $('days').innerHTML=html;
@@ -473,7 +473,7 @@ $('plan').addEventListener('click',function(e){
   var cell=t.closest('.cell[data-k]');
   if(cell&&!t.closest('button')){
     var k=cell.getAttribute('data-k');selDay=selDay===k?null:k;drawSel();
-    if(selDay){try{$('note').focus({preventScroll:true})}catch(x){$('note').focus()}toast('Typ en tik op Toevoegen voor '+dayName(selDay));$('home').scrollIntoView(reduce()?undefined:{behavior:'smooth'})}
+    if(selDay){try{$('note').focus({preventScroll:true})}catch(x){$('note').focus()}$('home').scrollIntoView(reduce()?undefined:{behavior:'smooth'})}
     return;
   }
   var tk=t.closest('button.task');
@@ -584,7 +584,7 @@ $('nightSw').addEventListener('click',function(){var on=root.classList.toggle('n
 syncSw();
 
 /* ---------- Nieuwere versie? Dan meteen opnieuw laden (de site wordt 10 minuten bewaard) ---------- */
-var PLANNER_VERSION='2026-12-27d';
+var PLANNER_VERSION='2026-12-27e';
 function checkVersion(){
   if(!window.fetch)return;
   fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
